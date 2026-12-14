@@ -454,19 +454,21 @@ if(reportForm){
   host.replaceChildren(el('h3','','Search results: '+matches.length+(matches.length===15?' (showing first 15)':'')));
   if(!matches.length){host.append(el('p','hint','No matching entry was found in this catalogue search. This does not mean the software is safe or free from vulnerabilities.'));return;}
   matches.forEach(v=>{
-   const card=el('article','card');card.style.marginTop='12px';
-   const title=el('h3','',String(v.cveID||'CVE entry'));
-   card.append(title);
-   card.append(el('p','',String(v.vendorProject||'Vendor not listed')+' · '+String(v.product||'Product not listed')));
-   if(v.vulnerabilityName)card.append(el('p','',String(v.vulnerabilityName)));
-   if(v.shortDescription)card.append(el('p','hint',String(v.shortDescription)));
+   const card=el('details','card');card.style.marginTop='12px';
+   const summary=el('summary','',String(v.cveID||'CVE entry')+' · '+String(v.vendorProject||'Vendor not listed')+' — '+String(v.product||'Product not listed'));
+   summary.style.cursor='pointer';summary.style.fontWeight='700';summary.style.padding='4px 0';summary.style.lineHeight='1.5';
+   card.append(summary);
+   const detail=el('div','');detail.style.paddingTop='12px';
+   if(v.vulnerabilityName)detail.append(el('h3','',String(v.vulnerabilityName)));
+   if(v.shortDescription)detail.append(el('p','hint',String(v.shortDescription)));
    const meta=[];
    if(v.dateAdded)meta.push('Added: '+v.dateAdded);
    if(v.dueDate)meta.push('Remediation due: '+v.dueDate);
    if(v.knownRansomwareCampaignUse)meta.push('Known ransomware campaign use: '+v.knownRansomwareCampaignUse);
    if(v.requiredAction)meta.push('Required action: '+v.requiredAction);
-   if(meta.length)card.append(el('p','hint',meta.join(' · ')));
-   if(v.notes)card.append(el('p','hint','Notes: '+v.notes));
+   if(meta.length)detail.append(el('p','hint',meta.join(' · ')));
+   if(v.notes)detail.append(el('p','hint','Notes: '+v.notes));
+   card.append(detail);
    host.append(card);
   });
   const note=el('div','notice');note.textContent='Interpretation: CISA includes these CVEs because they are known to have been exploited. Check the affected product and version against the vendor advisory. A CVE listing alone does not show that your device or a website is affected.';host.append(note);
