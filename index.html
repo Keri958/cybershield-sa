@@ -114,9 +114,9 @@ if(reportForm){
   reportStatus.className='report-status show';reportStatus.textContent='Connecting securely…';
   try{
    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-   const supabase=createClient('https://npqhprasudcclalwprqi.supabase.co','sb_publishable_i1d8SHwuqrLxXjF4_r6w4w_cRXLiyTs');
+   const supabase=createClient('https://npqhprasudcclalwprqi.supabase.co','sb_publishable_i1d8SHwuqrLxXjF4_r6w4w_cRXLiyTs',{auth:{storageKey:'cybershield-public-report-anon-auth'}});
    let {data:{session}}=await supabase.auth.getSession();
-   if(!session){const {data,error}=await supabase.auth.signInAnonymously();if(error)throw error;session=data.session;}
+   if(!session || session.user?.is_anonymous!==true){const {error:signOutError}=await supabase.auth.signOut();if(signOutError)throw signOutError;const {data,error}=await supabase.auth.signInAnonymously();if(error)throw error;session=data.session;}
    const response=await fetch('https://npqhprasudcclalwprqi.supabase.co/functions/v1/submit-cyber-report',{
     method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_i1d8SHwuqrLxXjF4_r6w4w_cRXLiyTs','Authorization':'Bearer '+session.access_token},
     body:JSON.stringify({category:document.getElementById('report-category').value,platform:document.getElementById('report-platform').value,description:document.getElementById('report-description').value,suspicious_domain:document.getElementById('report-domain').value,website:document.getElementById('report-website').value})
