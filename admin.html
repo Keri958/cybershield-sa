@@ -56,7 +56,7 @@ async function loadReports(){
     }card.append(actions);
    }
    const existing=alertByReport.get(r.id);
-   if(r.status==='reviewed'&&!existing){
+   if(r.status==='reviewed'&&!existing&&!/\\btest(?:ing)? report\\b/i.test(r.description||'')){
     const form=node('form','draft-form');form.append(node('h3','','Create a public alert draft'));
     form.append(node('p','hint small','Write a fresh public warning. The private report text will not be copied to the public site.'));
     const titleLabel=node('label','','Public headline');const title=document.createElement('input');title.type='text';title.maxLength=120;title.required=true;title.placeholder='e.g. Warning about a fake parcel-fee message';titleLabel.append(title);form.append(titleLabel);
