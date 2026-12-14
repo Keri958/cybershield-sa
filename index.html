@@ -95,7 +95,7 @@ document.getElementById('analyse').addEventListener('click',()=>{
   [/\b(urgent|immediately|act now|within 24 hours|account.{0,20}(suspend|blocked|close))\b/i,'It uses urgency or threatens account suspension. Pause and verify independently.'],
   [/\b(prize|won|winner|giveaway|free gift|claim your reward)\b/i,'It mentions a prize or reward you may not have expected. Be cautious of requests for fees or details.'],
   [/\b(pay|payment|fee|transfer|deposit|refund)\b/i,'It requests or refers to money. Confirm payment requests through a trusted, separate channel.'],
-  [/(https?:\/\/|www\.)/i,'It contains a web link. Do not open unexpected links; visit the organisation's official site yourself.'],
+  [/(https?:\/\/|www\.)/i,'It contains a web link. Do not open unexpected links; visit the organisation’s official site yourself.'],
   [/\b(bank|sars|post office|delivery|police|home affairs|electricity)\b/i,'It uses the name of a familiar institution or service. Scammers can impersonate real organisations.'],
   [/\b(crypto|investment|guaranteed returns|double your money|profit daily)\b/i,'It refers to investment or guaranteed returns. Promises of easy or guaranteed profit are a major warning sign.']
  ];
