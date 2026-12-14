@@ -6,14 +6,21 @@
 <title>Admin review · CyberShield SA</title>
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#0d2038;--text:#eff6ff;--muted:#a8bbd1;--blue:#42a5ff;--cyan:#5ee7df;--line:#203b59;--red:#ff8b8b;--amber:#ffcb70}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#12375a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}.wrap{width:min(1000px,92%);margin:auto}.top{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-weight:850;letter-spacing:.05em}.brand span{color:var(--cyan)}a{color:#83c5ff}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0}.muted{color:var(--muted)}input,button{font:inherit}input[type=email]{width:100%;padding:13px;border:1px solid #2c4c6b;background:#061528;color:var(--text);border-radius:10px;margin:8px 0 12px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:#041321}.secondary{background:#102944;color:var(--text);border:1px solid var(--line)}.danger{background:#3a1c2a;color:#ffdede;border:1px solid #754050}.btn:disabled{opacity:.5;cursor:wait}.status{padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:12px;display:none}.status.show{display:block}.report{border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0;background:#081a2d}.meta{font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}.desc{white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.tag{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:99px;color:var(--amber)}.hidden{display:none!important}h1{font-size:clamp(27px,5vw,38px);margin:24px 0 4px}h2{margin:0 0 8px}footer{color:var(--muted);font-size:12px;padding:20px 0 40px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#12375a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}.wrap{width:min(1000px,92%);margin:auto}.top{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-weight:850;letter-spacing:.05em}.brand span{color:var(--cyan)}a{color:#83c5ff}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:24px 0}.muted,.hint{color:var(--muted)}input,textarea,button{font:inherit}input[type=email],input[type=text],textarea{width:100%;padding:12px;border:1px solid #2c4c6b;background:#061528;color:var(--text);border-radius:10px;margin:7px 0 12px}textarea{min-height:110px;resize:vertical}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:750;cursor:pointer}.primary{background:linear-gradient(100deg,var(--blue),var(--cyan));color:#041321}.secondary{background:#102944;color:var(--text);border:1px solid var(--line)}.danger{background:#3a1c2a;color:#ffdede;border:1px solid #754050}.btn:disabled{opacity:.5;cursor:wait}.status{padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:12px;display:none}.status.show{display:block}.report,.alert{border:1px solid var(--line);border-radius:14px;padding:17px;margin:14px 0;background:#081a2d}.meta{font-size:12px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em}.desc{white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.tag{font-size:12px;border:1px solid var(--line);padding:3px 9px;border-radius:99px;color:var(--amber);display:inline-block}.hidden{display:none!important}h1{font-size:clamp(27px,5vw,38px);margin:24px 0 4px}h2{margin:0 0 8px}h3{margin:8px 0}label{font-weight:650}footer{color:var(--muted);font-size:12px;padding:20px 0 40px}.draft-form{margin-top:15px;padding:15px;border:1px solid #31516e;border-radius:12px;background:#0a2036}.draft-form label{display:block}.small{font-size:13px}.alert{border-color:#31516e}.alert .tag{margin-bottom:8px}
 </style>
 </head>
-<body><header class="wrap top"><div class="brand">CYBERSHIELD <span>SA</span> · ADMIN</div><a href="/">Public website</a></header>
-<main class="wrap"><h1>Private report review</h1><p class="muted">Restricted administrator area. Reports remain private unless separately verified and deliberately published.</p>
-<section class="panel" id="login-panel"><h2>Administrator sign-in</h2><p class="muted">Enter your approved administrator email. We will send a secure sign-in link. No password is requested here.</p><form id="login-form"><label for="email">Admin email</label><input id="email" type="email" autocomplete="email" required placeholder="Your approved email"><button class="btn primary" id="login-btn">Email me a sign-in link</button></form><div id="login-status" class="status" role="status"></div></section>
-<section id="dashboard" class="hidden"><div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2>Incoming reports</h2><div id="who" class="muted"></div></div><div class="actions"><button class="btn secondary" id="refresh">Refresh</button><button class="btn secondary" id="logout">Sign out</button></div></div><div id="dash-status" class="status" role="status"></div><div id="reports"></div></div></section>
-<footer>CyberShield SA · Admin access is checked by the server for every report request. Do not share this page's sign-in link.</footer></main>
+<body>
+<header class="wrap top"><div class="brand">CYBERSHIELD <span>SA</span> · ADMIN</div><a href="/">Public website</a></header>
+<main class="wrap">
+<h1>Private report review</h1>
+<p class="muted">Reports stay private. Only a separate, edited alert can be deliberately published.</p>
+<section class="panel" id="login-panel"><h2>Administrator sign-in</h2><p class="muted">Enter your approved administrator email. We will send a secure sign-in link.</p><form id="login-form"><label for="email">Admin email</label><input id="email" type="email" autocomplete="email" required placeholder="Your approved email"><button class="btn primary" id="login-btn">Email me a sign-in link</button></form><div id="login-status" class="status" role="status"></div></section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div><h2>Incoming reports</h2><div id="who" class="muted"></div></div><div class="actions"><button class="btn secondary" id="refresh">Refresh</button><button class="btn secondary" id="logout">Sign out</button></div></div><div id="dash-status" class="status" role="status"></div><div id="reports"></div></div>
+<div class="panel"><h2>Public alert drafts</h2><p class="muted">Drafts are private. Publishing is a separate deliberate action. Never copy personal details from a report.</p><div id="alerts"></div></div>
+</section>
+<footer>CyberShield SA · Admin access is checked by the server for every request. Keep sign-in links private.</footer>
+</main>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const URL='https://npqhprasudcclalwprqi.supabase.co';
@@ -22,6 +29,7 @@ const API=URL+'/functions/v1/cyber-admin';
 const supabase=createClient(URL,KEY);
 const $=id=>document.getElementById(id);
 function message(el,text){el.textContent=text;el.classList.add('show')}
+function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 async function callAdmin(payload){
  const {data:{session}}=await supabase.auth.getSession();
  if(!session)throw new Error('Your session has expired. Sign in again.');
@@ -31,31 +39,45 @@ async function callAdmin(payload){
  return data;
 }
 async function loadReports(){
- $('dash-status').classList.remove('show');$('reports').textContent='Loading private reports…';
+ $('dash-status').classList.remove('show');$('reports').textContent='Loading private reports…';$('alerts').textContent='Loading alert drafts…';
  try{
-  const data=await callAdmin({action:'list'});
-  $('reports').replaceChildren();
-  if(!data.reports.length){$('reports').textContent='No reports have been submitted yet.';return;}
+  const data=await callAdmin({action:'list'});$('reports').replaceChildren();$('alerts').replaceChildren();
+  const alertByReport=new Map((data.alerts||[]).map(a=>[a.source_report_id,a]));
+  if(!data.reports.length)$('reports').textContent='No reports have been submitted yet.';
   for(const r of data.reports){
-   const card=document.createElement('article');card.className='report';
-   const meta=document.createElement('div');meta.className='meta';meta.textContent=r.category.replaceAll('_',' ')+' · '+r.platform;
-   const status=document.createElement('p');status.className='tag';status.textContent=r.status.toUpperCase();
-   const date=document.createElement('p');date.className='muted';date.textContent=new Date(r.created_at).toLocaleString();
-   const desc=document.createElement('p');desc.className='desc';desc.textContent=r.description;
-   card.append(meta,status,date);
-   if(r.suspicious_domain){const domain=document.createElement('p');domain.textContent='Domain: '+r.suspicious_domain;card.append(domain);}
-   card.append(desc);
+   const card=node('article','report');card.append(node('div','meta',r.category.replaceAll('_',' ')+' · '+r.platform));
+   card.append(node('p','tag',r.status.toUpperCase()));card.append(node('p','muted',new Date(r.created_at).toLocaleString()));
+   if(r.suspicious_domain)card.append(node('p','small','Submitted domain: '+r.suspicious_domain));
+   card.append(node('p','desc',r.description));
    if(r.status==='pending'){
-    const actions=document.createElement('div');actions.className='actions';
+    const actions=node('div','actions');
     for(const [label,next,cls] of [['Mark reviewed','reviewed','primary'],['Reject','rejected','danger']]){
-     const btn=document.createElement('button');btn.className='btn '+cls;btn.textContent=label;
-     btn.addEventListener('click',async()=>{btn.disabled=true;try{await callAdmin({action:'review',id:r.id,status:next});await loadReports();}catch(e){message($('dash-status'),e.message);btn.disabled=false;}});
-     actions.append(btn);
+     const btn=node('button','btn '+cls,label);btn.addEventListener('click',async()=>{btn.disabled=true;try{await callAdmin({action:'review',id:r.id,status:next});await loadReports();}catch(e){message($('dash-status'),e.message);btn.disabled=false;}});actions.append(btn);
     }card.append(actions);
    }
+   const existing=alertByReport.get(r.id);
+   if(r.status==='reviewed'&&!existing){
+    const form=node('form','draft-form');form.append(node('h3','','Create a public alert draft'));
+    form.append(node('p','hint small','Write a fresh public warning. The private report text will not be copied to the public site.'));
+    const titleLabel=node('label','','Public headline');const title=document.createElement('input');title.type='text';title.maxLength=120;title.required=true;title.placeholder='e.g. Warning about a fake parcel-fee message';titleLabel.append(title);form.append(titleLabel);
+    const summaryLabel=node('label','','Public summary (remove all personal details)');const summary=document.createElement('textarea');summary.minLength=30;summary.maxLength=1200;summary.required=true;summary.placeholder='Describe the general scam pattern and how people can protect themselves.';summaryLabel.append(summary);form.append(summaryLabel);
+    const domainLabel=node('label','','Domain to show publicly (optional)');const domain=document.createElement('input');domain.type='text';domain.maxLength=253;domain.placeholder='example.co.za';domainLabel.append(domain);form.append(domainLabel);
+    const btn=node('button','btn primary','Save private draft');btn.type='submit';form.append(btn);
+    form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;try{await callAdmin({action:'create_alert',report_id:r.id,title:title.value,summary:summary.value,public_domain:domain.value});await loadReports();}catch(err){message($('dash-status'),err.message);btn.disabled=false;}});
+    card.append(form);
+   }else if(existing){card.append(node('p','tag','Alert draft status: '+existing.status.toUpperCase()));}
    $('reports').append(card);
   }
- }catch(e){$('reports').textContent='';message($('dash-status'),e.message);}
+  if(!(data.alerts||[]).length)$('alerts').textContent='No alert drafts yet.';
+  for(const a of data.alerts||[]){
+   const card=node('article','alert');card.append(node('span','tag',a.status.toUpperCase()),node('div','meta',a.category.replaceAll('_',' ')+' · '+a.platform),node('h3','',a.title),node('p','desc',a.summary));
+   if(a.suspicious_domain)card.append(node('p','small','Public domain: '+a.suspicious_domain));
+   const actions=node('div','actions');
+   if(a.status==='draft'){const publish=node('button','btn primary','Publish public alert');publish.addEventListener('click',async()=>{if(!confirm('Publish this edited warning on the public CyberShield SA website?'))return;publish.disabled=true;try{await callAdmin({action:'publish_alert',id:a.id});await loadReports();}catch(e){message($('dash-status'),e.message);publish.disabled=false;}});actions.append(publish);}
+   if(a.status==='published'){const retract=node('button','btn danger','Remove from public site');retract.addEventListener('click',async()=>{if(!confirm('Remove this alert from the public website?'))return;retract.disabled=true;try{await callAdmin({action:'retract_alert',id:a.id});await loadReports();}catch(e){message($('dash-status'),e.message);retract.disabled=false;}});actions.append(retract);}
+   if(actions.childNodes.length)card.append(actions);$('alerts').append(card);
+  }
+ }catch(e){$('reports').textContent='';$('alerts').textContent='';message($('dash-status'),e.message);}
 }
 async function updateView(){
  const {data:{session}}=await supabase.auth.getSession();
@@ -64,17 +86,8 @@ async function updateView(){
  $('login-panel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('who').textContent='Signed in as '+(user?.email||'administrator');
  await loadReports();
 }
-$('login-form').addEventListener('submit',async e=>{
- e.preventDefault();$('login-btn').disabled=true;$('login-status').classList.remove('show');
- try{
-  const email=$('email').value.trim().toLowerCase();
-  const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/admin.html'}});
-  if(error)throw error;
-  message($('login-status'),'If this email is authorised and email delivery is enabled, a secure sign-in link will arrive shortly. Check your inbox and spam folder.');
- }catch(err){message($('login-status'),err.message);}finally{$('login-btn').disabled=false;}
-});
-$('refresh').addEventListener('click',loadReports);
-$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();await updateView();});
-supabase.auth.onAuthStateChange(()=>{setTimeout(updateView,0);});
-updateView();
-</script></body></html>
+$('login-form').addEventListener('submit',async e=>{e.preventDefault();$('login-btn').disabled=true;$('login-status').classList.remove('show');try{const email=$('email').value.trim().toLowerCase();const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/admin.html'}});if(error)throw error;message($('login-status'),'If this email is authorised, a secure sign-in link will arrive shortly.');}catch(err){message($('login-status'),err.message);}finally{$('login-btn').disabled=false;}});
+$('refresh').addEventListener('click',loadReports);$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();await updateView();});
+supabase.auth.onAuthStateChange(()=>{setTimeout(updateView,0);});updateView();
+</script>
+</body></html>
