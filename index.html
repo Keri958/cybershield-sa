@@ -44,7 +44,16 @@
 <article class="alert-card"><div class="alert-meta">SAPS · General advisory</div><h3>Phishing, vishing and SMS scams</h3><p>Criminals may use email, calls or text messages to impersonate banks and other trusted organisations. Verify using contact details you find independently, not details in the suspicious message.</p><a href="https://www.saps.gov.za/alert/all_shing.php" target="_blank" rel="noopener noreferrer">Read SAPS guidance ↗</a></article>
 <article class="alert-card"><div class="alert-meta">Cybersecurity Hub · Official guidance</div><h3>Fake links and requests for OTPs</h3><p>Be cautious of urgent messages asking you to update banking details, claim a prize or disclose a one-time PIN. A familiar logo or name does not prove that a message is genuine.</p><a href="https://www.cybersecurityhub.gov.za/node/12" target="_blank" rel="noopener noreferrer">Read Cybersecurity Hub tips ↗</a></article>
 <article class="alert-card"><div class="alert-meta">SAPS · Public safety guidance</div><h3>Fraud and impersonation warning signs</h3><p>Do not provide online banking IDs, passwords or PINs to anyone. If a message claims to come from an organisation, contact it through its official website or app.</p><a href="https://www.saps.gov.za/alert/safety_awareness_fraud_scams.php" target="_blank" rel="noopener noreferrer">Read SAPS fraud advice ↗</a></article>
-</div><div class="section" style="padding-bottom:0"><h3>Community scam warnings</h3><p class="sub">Warnings submitted by the public and edited by the CyberShield SA review team. Publication is not proof of criminal activity; use caution and verify independently.</p><div id="community-alerts" class="alert-grid"><p class="hint">Loading community warnings…</p></div></div><p class="hint" style="margin-top:14px">Editorial note: CyberShield SA is not a government agency. We link to public notices and do not independently investigate or confirm individual reports. An alert being absent here does not mean a message is safe.</p></section>
+</div><div class="section" style="padding-bottom:0"><h3>Community scam warnings</h3><p class="sub">Warnings submitted by the public and edited by the CyberShield SA review team. Publication is not proof of criminal activity; use caution and verify independently.</p><div class="report-form" style="margin:14px 0">
+<label for="community-search">Search published warnings</label>
+<input id="community-search" type="search" maxlength="100" placeholder="Search headline, platform, domain or warning details" style="width:100%;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:10px;padding:12px;font:inherit">
+<label for="community-category">Filter by scam category</label>
+<select id="community-category" style="width:100%;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:10px;padding:12px;font:inherit">
+<option value="">All categories</option><option value="phishing">Phishing</option><option value="fake_job">Fake job</option><option value="investment_or_crypto">Investment or crypto</option><option value="banking_or_payment">Banking or payment</option><option value="account_takeover">Account takeover</option><option value="impersonation">Impersonation</option><option value="other">Other</option>
+</select>
+<p id="community-count" class="hint" aria-live="polite">Loading published warnings…</p>
+</div>
+<div id="community-alerts" class="alert-grid"><p class="hint">Loading community warnings…</p></div></div><p class="hint" style="margin-top:14px">Editorial note: CyberShield SA is not a government agency. We link to public notices and do not independently investigate or confirm individual reports. An alert being absent here does not mean a message is safe.</p></section>
 
 <section class="section" id="investigator">
  <div class="eyebrow">Advanced investigation · Phase 2</div>
@@ -193,26 +202,49 @@ if(reportForm){
 <script type="module">
 (async()=>{
  const host=document.getElementById('community-alerts');
- if(!host)return;
+ const search=document.getElementById('community-search');
+ const category=document.getElementById('community-category');
+ const count=document.getElementById('community-count');
+ if(!host||!search||!category||!count)return;
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ let alerts=[];
+ function render(){
+  const term=search.value.trim().toLocaleLowerCase();
+  const chosen=category.value;
+  const matches=alerts.filter(a=>{
+   const text=[a.title,a.summary,a.category,a.platform,a.suspicious_domain].filter(Boolean).join(' ').toLocaleLowerCase();
+   return (!chosen||a.category===chosen)&&(!term||text.includes(term));
+  });
+  host.replaceChildren();
+  count.textContent='Showing '+matches.length+' of '+alerts.length+' published warnings (latest 100 loaded).';
+  if(!matches.length){
+   host.append(el('p','hint',alerts.length?'No published warnings match your search. Try another word or category.':'No community warnings have been published yet.'));
+   return;
+  }
+  for(const alert of matches){
+   const card=el('article','alert-card');
+   const categoryName=String(alert.category||'other').replaceAll('_',' ');
+   card.append(el('div','alert-meta','Community warning · '+categoryName+' · '+(alert.published_at?new Date(alert.published_at).toLocaleDateString('en-ZA'):'Date unavailable')));
+   card.append(el('h3','',alert.title||'Community warning'));
+   card.append(el('p','',alert.summary||''));
+   if(alert.platform)card.append(el('p','hint','Reported on: '+alert.platform));
+   if(alert.suspicious_domain)card.append(el('p','hint','Reported domain: '+alert.suspicious_domain));
+   card.append(el('p','hint','Reviewed for publication by CyberShield SA. This is an awareness warning, not a legal finding or independent forensic verification.'));
+   host.append(card);
+  }
+ }
+ search.addEventListener('input',render);
+ category.addEventListener('change',render);
  try{
   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
   const supabase=createClient('https://npqhprasudcclalwprqi.supabase.co','sb_publishable_i1d8SHwuqrLxXjF4_r6w4w_cRXLiyTs');
-  const {data,error}=await supabase.from('cyber_alerts').select('title,summary,category,platform,suspicious_domain,published_at').eq('status','published').order('published_at',{ascending:false}).limit(30);
+  const {data,error}=await supabase.from('cyber_alerts').select('title,summary,category,platform,suspicious_domain,published_at').eq('status','published').order('published_at',{ascending:false}).limit(100);
   if(error)throw error;
-  host.replaceChildren();
-  if(!data||!data.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='No community warnings have been published yet.';host.append(empty);return;}
-  for(const alert of data){
-   const card=document.createElement('article');card.className='alert-card';
-   const meta=document.createElement('div');meta.className='alert-meta';meta.textContent='Community warning · '+new Date(alert.published_at).toLocaleDateString('en-ZA');
-   const title=document.createElement('h3');title.textContent=alert.title;
-   const summary=document.createElement('p');summary.textContent=alert.summary;
-   card.append(meta,title,summary);
-   if(alert.suspicious_domain){const domain=document.createElement('p');domain.textContent='Reported domain: '+alert.suspicious_domain;card.append(domain);}
-   const note=document.createElement('p');note.className='hint';note.textContent='Reviewed for publication by CyberShield SA. This is an awareness warning, not a legal finding or independent forensic verification.';card.append(note);
-   host.append(card);
-  }
+  alerts=Array.isArray(data)?data:[];
+  render();
  }catch(_error){
-  host.replaceChildren();const note=document.createElement('p');note.className='hint';note.textContent='Community warnings are temporarily unavailable. Please check back later.';host.append(note);
+  host.replaceChildren();count.textContent='Published warnings are temporarily unavailable.';
+  host.append(el('p','hint','Community warnings are temporarily unavailable. Please check back later.'));
  }
 })();
 </script>
