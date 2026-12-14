@@ -44,7 +44,7 @@
 <article class="alert-card"><div class="alert-meta">SAPS · General advisory</div><h3>Phishing, vishing and SMS scams</h3><p>Criminals may use email, calls or text messages to impersonate banks and other trusted organisations. Verify using contact details you find independently, not details in the suspicious message.</p><a href="https://www.saps.gov.za/alert/all_shing.php" target="_blank" rel="noopener noreferrer">Read SAPS guidance ↗</a></article>
 <article class="alert-card"><div class="alert-meta">Cybersecurity Hub · Official guidance</div><h3>Fake links and requests for OTPs</h3><p>Be cautious of urgent messages asking you to update banking details, claim a prize or disclose a one-time PIN. A familiar logo or name does not prove that a message is genuine.</p><a href="https://www.cybersecurityhub.gov.za/node/12" target="_blank" rel="noopener noreferrer">Read Cybersecurity Hub tips ↗</a></article>
 <article class="alert-card"><div class="alert-meta">SAPS · Public safety guidance</div><h3>Fraud and impersonation warning signs</h3><p>Do not provide online banking IDs, passwords or PINs to anyone. If a message claims to come from an organisation, contact it through its official website or app.</p><a href="https://www.saps.gov.za/alert/safety_awareness_fraud_scams.php" target="_blank" rel="noopener noreferrer">Read SAPS fraud advice ↗</a></article>
-</div><p class="hint" style="margin-top:14px">Editorial note: CyberShield SA is not a government agency. We link to public notices and do not independently investigate or confirm individual reports. An alert being absent here does not mean a message is safe.</p></section>
+</div><div class="section" style="padding-bottom:0"><h3>Community scam warnings</h3><p class="sub">Warnings submitted by the public and edited by the CyberShield SA review team. Publication is not proof of criminal activity; use caution and verify independently.</p><div id="community-alerts" class="alert-grid"><p class="hint">Loading community warnings…</p></div></div><p class="hint" style="margin-top:14px">Editorial note: CyberShield SA is not a government agency. We link to public notices and do not independently investigate or confirm individual reports. An alert being absent here does not mean a message is safe.</p></section>
 <section class="section" id="isiZulu"><div class="eyebrow">Accessible safety guides</div><h2>Online safety / Ukuphepha ku-inthanethi</h2><p class="sub">Short practical reminders in English and isiZulu.</p><div class="grid">
 <article class="card"><span class="lang">English</span><h3>Never share your OTP</h3><p>Never give your one-time PIN, password or banking PIN to someone who contacts you.</p><span class="lang">IsiZulu</span><h3>Ungalokothi wabelane nge-OTP yakho</h3><p>Unganiki muntu okuthinta ngefoni noma ngomlayezo i-OTP, iphasiwedi noma i-PIN yasebhange.</p></article>
 <article class="card"><span class="lang">English</span><h3>Check before you click</h3><p>Do not rush to open links in unexpected messages. Visit the official website yourself.</p><span class="lang">IsiZulu</span><h3>Hlola ngaphambi kokuchofoza</h3><p>Ungasheshi uvule izixhumanisi ezisemilayezweni obungayilindele. Vakashela iwebhusayithi esemthethweni ngokwakho.</p></article>
@@ -130,5 +130,31 @@ if(reportForm){
  });
 }
 
+</script>
+<script type="module">
+(async()=>{
+ const host=document.getElementById('community-alerts');
+ if(!host)return;
+ try{
+  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  const supabase=createClient('https://npqhprasudcclalwprqi.supabase.co','sb_publishable_i1d8SHwuqrLxXjF4_r6w4w_cRXLiyTs');
+  const {data,error}=await supabase.from('cyber_alerts').select('title,summary,category,platform,suspicious_domain,published_at').eq('status','published').order('published_at',{ascending:false}).limit(30);
+  if(error)throw error;
+  host.replaceChildren();
+  if(!data||!data.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='No community warnings have been published yet.';host.append(empty);return;}
+  for(const alert of data){
+   const card=document.createElement('article');card.className='alert-card';
+   const meta=document.createElement('div');meta.className='alert-meta';meta.textContent='Community warning · '+new Date(alert.published_at).toLocaleDateString('en-ZA');
+   const title=document.createElement('h3');title.textContent=alert.title;
+   const summary=document.createElement('p');summary.textContent=alert.summary;
+   card.append(meta,title,summary);
+   if(alert.suspicious_domain){const domain=document.createElement('p');domain.textContent='Reported domain: '+alert.suspicious_domain;card.append(domain);}
+   const note=document.createElement('p');note.className='hint';note.textContent='Reviewed for publication by CyberShield SA. This is an awareness warning, not a legal finding or independent forensic verification.';card.append(note);
+   host.append(card);
+  }
+ }catch(_error){
+  host.replaceChildren();const note=document.createElement('p');note.className='hint';note.textContent='Community warnings are temporarily unavailable. Please check back later.';host.append(note);
+ }
+})();
 </script>
 </body></html>
