@@ -33,7 +33,7 @@
 </style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#kev-catalogue">Vulnerability catalogue</a><a href="#threat-advisories">Threat advisories</a><a href="#learning-centre">Learning centre</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#kev-catalogue">Vulnerability catalogue</a><a href="#threat-advisories">Threat advisories</a><a href="#learning-centre">Learning centre</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a><a href="#trust-centre">Trust centre</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section>
 <section class="section" id="checker"><div class="eyebrow">Quick safety tool</div><h2>Suspicious message checker</h2><p class="sub">Paste the text of an SMS, email or WhatsApp message to look for common warning signs.</p><div class="checker"><label for="message"><strong>Message text</strong></label><p class="hint">Do not paste passwords, PINs, OTPs, full ID numbers, banking details or private personal information.</p><textarea id="message" maxlength="5000" placeholder="Example: Your parcel is on hold. Pay a small fee now using this link..."></textarea><div class="actions"><button class="btn primary" id="analyse">Analyse warning signs</button><button class="btn secondary" id="clear">Clear text</button></div><div class="result" id="result" aria-live="polite"></div><div class="notice"><strong>Important:</strong> This tool checks text patterns only. It cannot confirm whether a message, sender or website is genuine, and it does not open or scan links. When in doubt, contact the organisation using contact details from its official website or app.</div></div></section>
@@ -259,9 +259,45 @@
 <article class="card"><h3>Cybercrime report</h3><p>Keep screenshots, dates, phone numbers and transaction references. Report suspected criminal activity to the South African Police Service.</p><p><a href="https://www.saps.gov.za/" target="_blank" rel="noopener noreferrer">SAPS official website ↗</a></p></article>
 <article class="card"><h3>Personal information breach</h3><p>For concerns about misuse of personal information or POPIA, consult the Information Regulator's official resources.</p><p><a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">Information Regulator ↗</a></p></article>
 </div></section>
+
+<section class="section" id="trust-centre">
+ <div class="eyebrow">Transparency · Accountability · Privacy</div>
+ <h2>CyberShield SA Trust Centre</h2>
+ <p class="sub">Understand who we are, how our tools work, what happens to reports and how to request a correction before relying on our information.</p>
+ <div class="card">
+  <h3>Who operates CyberShield SA?</h3>
+  <p>CyberShield SA is an independent public-awareness project. It is not a South African government department, regulator, law-enforcement agency, bank, security certification body or official incident-response team. We do not claim endorsement by institutions whose public notices we link to.</p>
+  <p>We publish practical education and selected public information. We do not claim to identify every scam, verify every allegation, or provide professional cybersecurity services.</p>
+ </div>
+ <div class="grid" style="margin-top:15px">
+  <article class="card"><h3>Privacy &amp; data use</h3><p>See what report fields are collected, what external lookup services receive, and what we do not ask you to submit.</p><p><a href="/privacy.html">Read the Privacy Notice →</a></p></article>
+  <article class="card"><h3>Terms &amp; limitations</h3><p>Understand acceptable use, third-party services, limitations and the risks of relying on automated clues.</p><p><a href="/terms.html">Read the Terms of Use →</a></p></article>
+  <article class="card"><h3>Editorial standards</h3><p>Learn how public notices are selected, community reports reviewed, and corrections or retractions handled.</p><p><a href="/editorial-standards.html">Read our Editorial Standards →</a></p></article>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>How our tools handle information</h3>
+  <ul>
+   <li><strong>Message checker:</strong> pattern checks run in your browser. The message text is not sent to our report database by this tool.</li>
+   <li><strong>Domain investigator:</strong> the domain is sent to Cloudflare DNS, RDAP lookup services and, when public IPv4 addresses are found, ipwho.is for public record lookups.</li>
+   <li><strong>Network comparison and evidence report:</strong> the domains are sent to Cloudflare DNS and/or RDAP providers. The evidence report is generated in your browser and is not saved to our report database.</li>
+   <li><strong>Vulnerability catalogue:</strong> the CISA-maintained public JSON catalogue is fetched from GitHub when you choose to load it.</li>
+   <li><strong>Community reports:</strong> the form sends category, platform, description and optional domain, plus an anonymous session identifier and submission metadata, to our Supabase-hosted review database. Reports start private and pending review.</li>
+   <li><strong>Community warnings:</strong> only items deliberately reviewed and published by an administrator appear publicly. Retracted and pending reports are not shown publicly.</li>
+  </ul>
+  <p class="hint">The website is hosted on Vercel and uses Supabase for private report handling. Those providers process technical information needed to deliver their services under their own terms and privacy notices. We do not publish a fixed report-retention period at this time; do not submit information you do not want stored.</p>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>Corrections, privacy requests and complaints</h3>
+  <p>For a correction or retraction request about a published community warning, use the <a href="#report">private report form</a>, select “Other”, and begin the description with “CORRECTION REQUEST” or “RETRACTION REQUEST”. Include the warning title or public page address and explain the factual issue. Do not include passwords, OTPs, identity numbers, private phone numbers or unnecessary personal information.</p>
+  <p>For a privacy-related request about a report you submitted, use the same form, select “Other”, and begin with “PRIVACY REQUEST”. Give only enough information to help the review team locate the submission; do not send identity documents or sensitive credentials through the form.</p>
+  <p><strong>Current contact limitation:</strong> CyberShield SA does not currently publish a staffed phone line or dedicated support email. The private report form is the available online route for scam reports and the request types described above. It is not an emergency channel, and no response time is guaranteed.</p>
+ </div>
+ <div class="notice"><strong>Do not rely on absence of an alert.</strong> A message or domain not appearing on CyberShield SA does not mean it is safe. Verify important requests with the organisation using independently obtained contact details.</div>
+ <p class="hint">Trust Centre version 1.0 · Last updated 15 December 2026. We will update this page when our actual practices or services change.</p>
+</section>
 <section class="section"><div class="card"><div class="eyebrow">Our promise</div><h2>Useful guidance. No fear tactics.</h2><p class="sub" style="margin-bottom:0">CyberShield SA is an independent public-awareness project. We do not ask for your banking credentials, OTPs or identity documents. We do not provide emergency response, certify websites as safe, or replace your bank, law enforcement or a qualified cybersecurity professional.</p></div></section>
 </main>
-<footer class="wrap footer"><strong style="color:var(--text)">CYBERSHIELD SA</strong><p>Helping South Africans make safer choices online.</p><a href="https://www.cybersecurityhub.gov.za/" target="_blank" rel="noopener noreferrer">Cybersecurity Hub</a><a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">Information Regulator</a><p>© <span id="year"></span> CyberShield SA · Educational information, not a guarantee of security.</p></footer>
+<footer class="wrap footer"><strong style="color:var(--text)">CYBERSHIELD SA</strong><p>Helping South Africans make safer choices online.</p><a href="#trust-centre">Trust centre</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/editorial-standards.html">Editorial standards</a><a href="https://www.cybersecurityhub.gov.za/" target="_blank" rel="noopener noreferrer">Cybersecurity Hub</a><a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">Information Regulator</a><p>© <span id="year"></span> CyberShield SA · Educational information, not a guarantee of security.</p></footer>
 <script>
 
 const businessBoxes=[...document.querySelectorAll('#business-checklist input[type="checkbox"]')];
