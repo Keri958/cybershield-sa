@@ -278,7 +278,15 @@ if(reportForm){
   const url='https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+type;
   const res=await fetch(url,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(12000)});
   if(!res.ok)throw new Error('DNS provider unavailable');
-  const data=await res.json();return [...new Set((data.Answer||[]).map(a=>(a.data||'').trim().replace(/\.$/,'')).filter(Boolean))].sort();
+  const data=await res.json();
+  return [...new Set((data.Answer||[]).map(a=>(a.data||'').trim()).filter(Boolean))].sort();
+ }
+ function parseMx(records){
+  return records.map(raw=>{
+   const match=raw.match(/^(\\d+)\\s+(.+)$/);
+   if(!match)return {raw,priority:null,host:raw.replace(/\\.$/,'')};
+   return {raw,priority:Number(match[1]),host:match[2].trim().replace(/\\.$/,'')};
+  });
  }
  function commonValues(rows,key){
   const owners=new Map();rows.forEach(row=>row[key].forEach(value=>{if(!owners.has(value))owners.set(value,[]);owners.get(value).push(row.domain);}));
@@ -291,20 +299,22 @@ if(reportForm){
    if(domains.length<2||domains.length>5)throw new Error('Enter between 2 and 5 different domains.');
    const rows=await Promise.all(domains.map(async domain=>{
     const records=await Promise.all(['A','NS','MX'].map(async type=>({type,values:await lookup(domain,type).catch(()=>[])})));
-    return {domain,ips:records.find(x=>x.type==='A').values,nameservers:records.find(x=>x.type==='NS').values,mail:records.find(x=>x.type==='MX').values};
+    const mx=parseMx(records.find(x=>x.type==='MX').values);
+    return {domain,ips:records.find(x=>x.type==='A').values.map(v=>v.replace(/\\.$/,'')),nameservers:records.find(x=>x.type==='NS').values.map(v=>v.replace(/\\.$/,'')),mx,mxHosts:mx.filter(x=>x.host&&x.host!=='.').map(x=>x.host)};
    }));
    host.append(node('h3','','Infrastructure comparison'));
    const scroller=document.createElement('div');scroller.style.overflowX='auto';
    const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse';
    const head=document.createElement('tr');
    ['Domain','A records (IPv4)','Nameservers','Mail servers (MX)'].forEach(v=>{const th=node('th','',v);th.style.cssText='text-align:left;padding:9px;border-bottom:1px solid var(--line)';head.append(th);});table.append(head);
-   rows.forEach(row=>{const tr=document.createElement('tr');[row.domain,row.ips.join(' · ')||'None returned',row.nameservers.join(' · ')||'None returned',row.mail.join(' · ')||'None returned'].forEach(v=>{const td=node('td','',v);td.style.cssText='padding:9px;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px';tr.append(td);});table.append(tr);});
+   rows.forEach(row=>{const tr=document.createElement('tr');[row.domain,row.ips.join(' · ')||'None returned',row.nameservers.join(' · ')||'None returned',row.mx.length?row.mx.map(x=>x.host==='.'?'Null MX (no email accepted)':(x.priority===null?'':x.priority+' ')+x.host).join(' · '):'None returned'].forEach(v=>{const td=node('td','',v);td.style.cssText='padding:9px;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px';tr.append(td);});table.append(tr);});
    scroller.append(table);host.append(scroller);
-   const overlaps=[['Shared IP addresses',commonValues(rows,'ips')],['Shared nameservers',commonValues(rows,'nameservers')],['Shared mail servers',commonValues(rows,'mail')]];
+   const overlaps=[['Shared IP addresses',commonValues(rows,'ips')],['Shared nameservers',commonValues(rows,'nameservers')],['Shared mail-server hostnames',commonValues(rows,'mxHosts')]];
    const wrap=node('div');wrap.append(node('h3','','Potential infrastructure overlaps'));let count=0;
    overlaps.forEach(([label,items])=>{wrap.append(node('h4','',label));if(!items.length){wrap.append(node('p','hint','No shared records found.'));return;}items.forEach(item=>{count++;wrap.append(node('p','',item.value+' — found on: '+item.domains.join(', ')));});});
    host.append(wrap);
-   const note=node('div','notice');note.textContent=(count?'Shared public infrastructure was found. It may reflect a common hosting, DNS or email provider, a CDN, or a service used by unrelated sites.':'No shared A, NS or MX records were found in these lookups. This does not rule out other relationships.')+' These are technical clues only. Do not label a domain malicious or attribute it to a person based on shared infrastructure. Check independent evidence before drawing conclusions.';host.append(note);
+   const nullMx=rows.filter(row=>row.mx.some(x=>x.host==='.')).map(row=>row.domain);
+   const note=node('div','notice');note.textContent=(count?'Shared public infrastructure was found. It may reflect a common hosting, DNS or email provider, or a service used by unrelated sites.':'No shared A, NS or MX hostnames were found in these lookups. This does not rule out other relationships.')+(nullMx.length?' Null MX was detected for: '+nullMx.join(', ')+'. A Null MX (priority 0, exchange .) means that domain explicitly does not accept email; it is not a shared mail server.':'')+' These are technical clues only. Do not label a domain malicious or attribute it to a person based on shared infrastructure. Check independent evidence before drawing conclusions.';host.append(note);
   }catch(error){host.replaceChildren(node('h3','','Could not compare domains'),node('p','',error.message||'Please try again later.'));}
   finally{button.disabled=false;button.textContent='Compare infrastructure';}
  }
