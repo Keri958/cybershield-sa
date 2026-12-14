@@ -286,8 +286,10 @@ if(reportForm){
    const match=raw.match(/^(\d+)\s+(.+)$/);
    if(!match)return {raw,priority:null,host:raw.replace(/\.$/,'')};
    const priority=Number(match[1]);
-   const host=match[2].trim().replace(/\.$/,'');
-   return {raw,priority,host,nullMx:priority===0&&host==='.'};
+   const exchange=match[2].trim();
+   const nullMx=exchange==='.';
+   const host=nullMx?'.':exchange.replace(/\.$/,'');
+   return {raw,priority,host,nullMx};
   });
  }
  function commonValues(rows,key){
