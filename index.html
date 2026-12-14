@@ -31,11 +31,46 @@
 .lesson-check button{justify-self:start}
 .lesson-feedback{min-height:22px;font-size:13px;color:var(--cyan)}
 </style>
-</head>
+<style data-cs-page-router>
+body[data-cs-page] .section{display:none}
+body[data-cs-page="home"] .section[data-home-only]{display:block}
+body[data-cs-page="tools"] #checker,body[data-cs-page="tools"] #investigator,body[data-cs-page="tools"] #network-intel,body[data-cs-page="tools"] #evidence-report,body[data-cs-page="tools"] #kev-catalogue{display:block}
+body[data-cs-page="learn"] #learning-centre,body[data-cs-page="learn"] #protect,body[data-cs-page="learn"] #isiZulu{display:block}
+body[data-cs-page="alerts"] #alerts,body[data-cs-page="alerts"] #threat-advisories{display:block}
+body[data-cs-page="business"] #business,body[data-cs-page="business"] #business-check{display:block}
+body[data-cs-page="report"] #report{display:block}
+body[data-cs-page="trust"] #trust-centre{display:block}
+body[data-cs-page]:not([data-cs-page="home"]) .hero{display:none}
+body[data-cs-page] main.wrap{min-height:70vh}
+.cs-page-intro{padding:30px 0 8px}
+.cs-page-intro h1{font-size:clamp(29px,5vw,42px);margin:5px 0}
+.cs-page-intro p{color:var(--muted);margin:0}
+.nav{gap:14px}
+.nav a[aria-current="page"]{color:var(--cyan);font-weight:800}
+@media(max-width:760px){.top{display:block}.nav{display:flex;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:14px 0 4px}.nav a{flex:0 0 auto}}
+</style></head>
 <body>
-<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#kev-catalogue">Vulnerability catalogue</a><a href="#threat-advisories">Threat advisories</a><a href="#learning-centre">Learning centre</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a><a href="#trust-centre">Trust centre</a></nav></header>
+<header class="wrap top">
+ <a class="brand" href="/" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a>
+ <nav class="nav" aria-label="Main navigation">
+  <a href="/">Home</a><a href="/?page=tools">Tools</a><a href="/?page=learn">Learn</a><a href="/?page=alerts">Alerts</a><a href="/?page=business">Business</a><a href="/?page=report">Report</a><a href="/?page=trust">Trust</a>
+ </nav>
+</header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section>
+<section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section> 
+<section class="section" id="home-directory" data-home-only>
+ <div class="eyebrow">Explore CyberShield SA</div><h2>What do you need help with?</h2>
+ <p class="sub">Choose a section. Each area has its own simple page, so you don't have to scroll through the whole website.</p>
+ <div class="grid">
+  <a class="card" href="/?page=tools" style="text-decoration:none"><div class="ico">⌕</div><h3>Check &amp; investigate</h3><p>Message checker, domain investigator, infrastructure comparison, evidence reports and vulnerability catalogue.</p></a>
+  <a class="card" href="/?page=learn" style="text-decoration:none"><div class="ico">▤</div><h3>Learn &amp; protect</h3><p>Beginner lessons, practical safety guides and isiZulu guidance.</p></a>
+  <a class="card" href="/?page=alerts" style="text-decoration:none"><div class="ico">⚑</div><h3>Scam alerts &amp; advisories</h3><p>Community warnings and selected official South African notices.</p></a>
+  <a class="card" href="/?page=business" style="text-decoration:none"><div class="ico">▦</div><h3>Business protection</h3><p>Small-business security checklist and practical protection guidance.</p></a>
+  <a class="card" href="/?page=report" style="text-decoration:none"><div class="ico">✉</div><h3>Report a scam</h3><p>Send a suspicious incident for private review. Reports are not published automatically.</p></a>
+  <a class="card" href="/?page=trust" style="text-decoration:none"><div class="ico">◇</div><h3>Trust &amp; transparency</h3><p>Who we are, privacy, data use, terms and editorial standards.</p></a>
+ </div>
+ <div class="notice"><strong>Independent project:</strong> CyberShield SA is not a government agency. Our tools provide clues and awareness guidance, not a guarantee or forensic verdict.</div>
+</section>
 <section class="section" id="checker"><div class="eyebrow">Quick safety tool</div><h2>Suspicious message checker</h2><p class="sub">Paste the text of an SMS, email or WhatsApp message to look for common warning signs.</p><div class="checker"><label for="message"><strong>Message text</strong></label><p class="hint">Do not paste passwords, PINs, OTPs, full ID numbers, banking details or private personal information.</p><textarea id="message" maxlength="5000" placeholder="Example: Your parcel is on hold. Pay a small fee now using this link..."></textarea><div class="actions"><button class="btn primary" id="analyse">Analyse warning signs</button><button class="btn secondary" id="clear">Clear text</button></div><div class="result" id="result" aria-live="polite"></div><div class="notice"><strong>Important:</strong> This tool checks text patterns only. It cannot confirm whether a message, sender or website is genuine, and it does not open or scan links. When in doubt, contact the organisation using contact details from its official website or app.</div></div></section>
 
 <section class="section" id="learning-centre">
@@ -727,4 +762,25 @@ if(reportForm){
 })();
 </script>
 
-</body></html>
+<script data-cs-page-router>
+(()=>{
+ const params=new URLSearchParams(location.search);
+ const page=params.get("page")||"home";
+ const allowed=["home","tools","learn","alerts","business","report","trust"];
+ const current=allowed.includes(page)?page:"home";
+ document.body.dataset.csPage=current;
+ const names={home:"Digital safety for South Africa",tools:"Safety tools & investigations",learn:"Learn & protect",alerts:"Scam alerts & official advisories",business:"Small business protection",report:"Report a scam",trust:"Trust & transparency"};
+ if(current!=="home"){
+  const intro=document.createElement("section");
+  intro.className="wrap cs-page-intro";
+  intro.innerHTML="<div class='eyebrow'>CyberShield SA</div><h1>"+names[current]+"</h1><p>Choose a tool or guide below. Use the navigation to move between sections.</p>";
+  const main=document.querySelector("main");
+  main.insertBefore(intro,main.firstChild);
+ }
+ document.querySelectorAll(".nav a").forEach(a=>{
+  const target=new URL(a.href,location.href).searchParams.get("page")||"home";
+  if(target===current)a.setAttribute("aria-current","page");
+ });
+ document.title=names[current]+" | CyberShield SA";
+})();
+</script></body></html>
