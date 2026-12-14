@@ -22,7 +22,7 @@
 .investigator-input{width:100%}</style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section>
 <section class="section" id="checker"><div class="eyebrow">Quick safety tool</div><h2>Suspicious message checker</h2><p class="sub">Paste the text of an SMS, email or WhatsApp message to look for common warning signs.</p><div class="checker"><label for="message"><strong>Message text</strong></label><p class="hint">Do not paste passwords, PINs, OTPs, full ID numbers, banking details or private personal information.</p><textarea id="message" maxlength="5000" placeholder="Example: Your parcel is on hold. Pay a small fee now using this link..."></textarea><div class="actions"><button class="btn primary" id="analyse">Analyse warning signs</button><button class="btn secondary" id="clear">Clear text</button></div><div class="result" id="result" aria-live="polite"></div><div class="notice"><strong>Important:</strong> This tool checks text patterns only. It cannot confirm whether a message, sender or website is genuine, and it does not open or scan links. When in doubt, contact the organisation using contact details from its official website or app.</div></div></section>
@@ -57,6 +57,20 @@
   <div class="actions"><button class="btn primary" id="investigate-btn" type="button">Investigate domain</button><button class="btn secondary" id="investigate-clear" type="button">Clear</button></div>
   <div class="result" id="investigate-result" aria-live="polite"></div>
   <p class="hint">Privacy: the domain you submit is sent to public DNS, domain-registration (RDAP), and IP-geolocation lookup providers to retrieve their public records. It is not submitted to CyberShield SA's scam-report database. Results can be incomplete or inaccurate.</p>
+ </div>
+</section>
+
+<section class="section" id="network-intel">
+ <div class="eyebrow">Advanced investigation · Phase 2</div>
+ <h2>Scam network intelligence</h2>
+ <p class="sub">Compare public DNS infrastructure across 2–5 domains to find shared IP addresses, nameservers and mail servers. Shared infrastructure is a lead for further review, not proof that websites are connected or fraudulent.</p>
+ <div class="checker">
+  <label for="network-domains"><strong>Domains to compare</strong></label>
+  <textarea id="network-domains" maxlength="1200" placeholder="example.com&#10;example.org&#10;example.net" style="width:100%;min-height:120px;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:12px;padding:14px;font:inherit"></textarea>
+  <p class="hint">Enter 2–5 public domains, one per line or separated by commas. Do not enter private account links or passwords.</p>
+  <div class="actions"><button class="btn primary" id="network-compare" type="button">Compare infrastructure</button><button class="btn secondary" id="network-clear" type="button">Clear</button></div>
+  <div class="result" id="network-result" aria-live="polite"></div>
+  <p class="hint">Privacy: submitted domains are sent to Cloudflare's public DNS lookup service. This comparison is not added to CyberShield SA's private scam-report database.</p>
  </div>
 </section>
 \n<section class="section" id="isiZulu"><div class="eyebrow">Accessible safety guides</div><h2>Online safety / Ukuphepha ku-inthanethi</h2><p class="sub">Short practical reminders in English and isiZulu.</p><div class="grid">
@@ -244,6 +258,58 @@ if(reportForm){
  button.addEventListener('click',investigate);
  field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();investigate();}});
  clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';field.focus();});
+})();
+</script>
+
+<script type="module">
+(()=>{
+ const input=document.getElementById('network-domains'),button=document.getElementById('network-compare'),clear=document.getElementById('network-clear'),host=document.getElementById('network-result');
+ if(!input||!button||!host)return;
+ const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ function domainOf(raw){
+  const value=raw.trim();if(!value)return '';
+  if(value.includes('@'))throw new Error('Use domain names, not email addresses.');
+  let u;try{u=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);}catch{throw new Error('Invalid domain: '+value);}
+  const d=u.hostname.toLowerCase().replace(/\.$/,'');
+  if(u.username||u.password||!d.includes('.')||d.length>253||d==='localhost'||/^\d+(\.\d+){3}$/.test(d)||d.split('.').some(x=>!x||x.length>63||!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(x)))throw new Error('Enter a public domain name, such as example.co.za. Invalid entry: '+value);
+  return d;
+ }
+ async function lookup(domain,type){
+  const url='https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+type;
+  const res=await fetch(url,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(12000)});
+  if(!res.ok)throw new Error('DNS provider unavailable');
+  const data=await res.json();return [...new Set((data.Answer||[]).map(a=>(a.data||'').trim().replace(/\.$/,'')).filter(Boolean))].sort();
+ }
+ function commonValues(rows,key){
+  const owners=new Map();rows.forEach(row=>row[key].forEach(value=>{if(!owners.has(value))owners.set(value,[]);owners.get(value).push(row.domain);}));
+  return [...owners.entries()].filter(([,domains])=>domains.length>1).map(([value,domains])=>({value,domains}));
+ }
+ async function run(){
+  button.disabled=true;button.textContent='Comparing…';host.replaceChildren();host.className='result show';
+  try{
+   const domains=[...new Set(input.value.split(/[\n,;]+/).map(domainOf).filter(Boolean))];
+   if(domains.length<2||domains.length>5)throw new Error('Enter between 2 and 5 different domains.');
+   const rows=await Promise.all(domains.map(async domain=>{
+    const records=await Promise.all(['A','NS','MX'].map(async type=>({type,values:await lookup(domain,type).catch(()=>[])})));
+    return {domain,ips:records.find(x=>x.type==='A').values,nameservers:records.find(x=>x.type==='NS').values,mail:records.find(x=>x.type==='MX').values};
+   }));
+   host.append(node('h3','','Infrastructure comparison'));
+   const scroller=document.createElement('div');scroller.style.overflowX='auto';
+   const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse';
+   const head=document.createElement('tr');
+   ['Domain','A records (IPv4)','Nameservers','Mail servers (MX)'].forEach(v=>{const th=node('th','',v);th.style.cssText='text-align:left;padding:9px;border-bottom:1px solid var(--line)';head.append(th);});table.append(head);
+   rows.forEach(row=>{const tr=document.createElement('tr');[row.domain,row.ips.join(' · ')||'None returned',row.nameservers.join(' · ')||'None returned',row.mail.join(' · ')||'None returned'].forEach(v=>{const td=node('td','',v);td.style.cssText='padding:9px;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px';tr.append(td);});table.append(tr);});
+   scroller.append(table);host.append(scroller);
+   const overlaps=[['Shared IP addresses',commonValues(rows,'ips')],['Shared nameservers',commonValues(rows,'nameservers')],['Shared mail servers',commonValues(rows,'mail')]];
+   const wrap=node('div');wrap.append(node('h3','','Potential infrastructure overlaps'));let count=0;
+   overlaps.forEach(([label,items])=>{wrap.append(node('h4','',label));if(!items.length){wrap.append(node('p','hint','No shared records found.'));return;}items.forEach(item=>{count++;wrap.append(node('p','',item.value+' — found on: '+item.domains.join(', ')));});});
+   host.append(wrap);
+   const note=node('div','notice');note.textContent=(count?'Shared public infrastructure was found. It may reflect a common hosting, DNS or email provider, a CDN, or a service used by unrelated sites.':'No shared A, NS or MX records were found in these lookups. This does not rule out other relationships.')+' These are technical clues only. Do not label a domain malicious or attribute it to a person based on shared infrastructure. Check independent evidence before drawing conclusions.';host.append(note);
+  }catch(error){host.replaceChildren(node('h3','','Could not compare domains'),node('p','',error.message||'Please try again later.'));}
+  finally{button.disabled=false;button.textContent='Compare infrastructure';}
+ }
+ button.addEventListener('click',run);
+ clear.addEventListener('click',()=>{input.value='';host.replaceChildren();host.className='result';input.focus();});
 })();
 </script>
 \n</body></html>
