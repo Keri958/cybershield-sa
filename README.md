@@ -13,6 +13,7 @@ A mobile-friendly, independent South African digital-safety awareness project.
 - Domain infrastructure comparison for shared DNS records.
 - Browser-generated risk-evidence reports.
 - Searchable CISA Known Exploited Vulnerabilities catalogue.
+- Curated South African cyber threat and fraud advisories with keyword search, topic filters and links to original official notices (not a live feed).
 
 ## Admin review
 
