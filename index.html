@@ -22,7 +22,7 @@
 .investigator-input{width:100%}</style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section>
 <section class="section" id="checker"><div class="eyebrow">Quick safety tool</div><h2>Suspicious message checker</h2><p class="sub">Paste the text of an SMS, email or WhatsApp message to look for common warning signs.</p><div class="checker"><label for="message"><strong>Message text</strong></label><p class="hint">Do not paste passwords, PINs, OTPs, full ID numbers, banking details or private personal information.</p><textarea id="message" maxlength="5000" placeholder="Example: Your parcel is on hold. Pay a small fee now using this link..."></textarea><div class="actions"><button class="btn primary" id="analyse">Analyse warning signs</button><button class="btn secondary" id="clear">Clear text</button></div><div class="result" id="result" aria-live="polite"></div><div class="notice"><strong>Important:</strong> This tool checks text patterns only. It cannot confirm whether a message, sender or website is genuine, and it does not open or scan links. When in doubt, contact the organisation using contact details from its official website or app.</div></div></section>
@@ -73,7 +73,22 @@
   <p class="hint">Privacy: submitted domains are sent to Cloudflare's public DNS lookup service. This comparison is not added to CyberShield SA's private scam-report database.</p>
  </div>
 </section>
-\n<section class="section" id="isiZulu"><div class="eyebrow">Accessible safety guides</div><h2>Online safety / Ukuphepha ku-inthanethi</h2><p class="sub">Short practical reminders in English and isiZulu.</p><div class="grid">
+\n
+<section class="section" id="evidence-report">
+ <div class="eyebrow">Advanced investigation · Phase 3</div>
+ <h2>Risk-evidence report</h2>
+ <p class="sub">Build a dated evidence summary for 2–5 domains using public DNS and domain-registration records. The report describes observations; it does not decide whether a website is a scam.</p>
+ <div class="checker">
+  <label for="evidence-domains"><strong>Domains to investigate</strong></label>
+  <textarea id="evidence-domains" maxlength="1200" placeholder="example.com&#10;example.org" style="width:100%;min-height:110px;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:12px;padding:14px;font:inherit"></textarea>
+  <p class="hint">Enter 2–5 public domains, one per line or separated by commas. Use domains you are authorised to check.</p>
+  <div class="actions"><button class="btn primary" id="evidence-run" type="button">Generate evidence report</button><button class="btn secondary" id="evidence-download" type="button" disabled>Save report (.txt)</button><button class="btn secondary" id="evidence-clear" type="button">Clear</button></div>
+  <div class="result" id="evidence-result" aria-live="polite"></div>
+  <p class="hint">Privacy: domains are sent to Cloudflare DNS and rdap.org for public lookups. The report is generated in your browser and is not submitted to the CyberShield SA report database. Avoid private or account-specific domains.</p>
+ </div>
+</section>
+
+<section class="section" id="isiZulu"><div class="eyebrow">Accessible safety guides</div><h2>Online safety / Ukuphepha ku-inthanethi</h2><p class="sub">Short practical reminders in English and isiZulu.</p><div class="grid">
 <article class="card"><span class="lang">English</span><h3>Never share your OTP</h3><p>Never give your one-time PIN, password or banking PIN to someone who contacts you.</p><span class="lang">IsiZulu</span><h3>Ungalokothi wabelane nge-OTP yakho</h3><p>Unganiki muntu okuthinta ngefoni noma ngomlayezo i-OTP, iphasiwedi noma i-PIN yasebhange.</p></article>
 <article class="card"><span class="lang">English</span><h3>Check before you click</h3><p>Do not rush to open links in unexpected messages. Visit the official website yourself.</p><span class="lang">IsiZulu</span><h3>Hlola ngaphambi kokuchofoza</h3><p>Ungasheshi uvule izixhumanisi ezisemilayezweni obungayilindele. Vakashela iwebhusayithi esemthethweni ngokwakho.</p></article>
 <article class="card"><span class="lang">English</span><h3>Verify urgent requests</h3><p>If someone asks for money or personal details urgently, contact them through a trusted number you already know.</p><span class="lang">IsiZulu</span><h3>Qinisekisa izicelo eziphuthumayo</h3><p>Uma umuntu ecela imali noma imininingwane yakho ngokuphuthuma, mthinte ngenombolo ethembekile osuyaziyo.</p></article>
@@ -326,4 +341,87 @@ if(reportForm){
  clear.addEventListener('click',()=>{input.value='';host.replaceChildren();host.className='result';input.focus();});
 })();
 </script>
-\n</body></html>
+\n
+<script type="module">
+(()=>{
+ const input=document.getElementById('evidence-domains'),run=document.getElementById('evidence-run'),download=document.getElementById('evidence-download'),clear=document.getElementById('evidence-clear'),host=document.getElementById('evidence-result');
+ if(!input||!run||!download||!host)return;
+ let latestReport='';
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ function normalise(raw){
+  const value=raw.trim();if(!value)return '';
+  if(value.includes('@'))throw new Error('Enter domains, not email addresses.');
+  let u;try{u=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);}catch{throw new Error('Invalid domain: '+value);}
+  const d=u.hostname.toLowerCase().replace(/\.$/,'');
+  if(u.username||u.password||u.port||u.pathname!=='/'||u.search||u.hash||!d.includes('.')||d.length>253||d==='localhost'||/^\d+(\.\d+){3}$/.test(d)||d.split('.').some(x=>!x||x.length>63||!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(x)))throw new Error('Use a public domain only, without a path, login details or IP address: '+value);
+  return d;
+ }
+ async function dns(domain,type){
+  const u='https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+type;
+  const r=await fetch(u,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw new Error('DNS lookup unavailable');
+  const j=await r.json();return [...new Set((j.Answer||[]).map(x=>(x.data||'').trim()).filter(Boolean))].sort();
+ }
+ async function inspect(domain){
+  const types=['A','AAAA','NS','MX'];
+  const values=await Promise.all(types.map(async type=>({type,records:await dns(domain,type).catch(()=>[])})));
+  let rdap=null,rdapStatus='Unavailable';
+  try{const r=await fetch('https://rdap.org/domain/'+encodeURIComponent(domain),{headers:{accept:'application/rdap+json, application/json'},signal:AbortSignal.timeout(12000)});if(r.ok){rdap=await r.json();rdapStatus='Available';}else rdapStatus='No usable response (HTTP '+r.status+')';}catch{rdapStatus='Lookup timed out or provider unavailable';}
+  const get=t=>values.find(x=>x.type===t).records;
+  const mx=get('MX').map(raw=>{const m=raw.match(/^(\d+)\s+(.+)$/);const exchange=m?m[2].trim():raw;return {raw,priority:m?Number(m[1]):null,host:exchange==='.'?'.':exchange.replace(/\.$/,'') ,nullMx:exchange==='.'};});
+  const events=(rdap?.events||[]).filter(e=>['registration','expiration','last changed'].includes((e.eventAction||'').toLowerCase()));
+  const event=action=>events.find(e=>(e.eventAction||'').toLowerCase()===action)?.eventDate||'Not disclosed';
+  const registrarEntity=rdap?.entities?.find(e=>(e.roles||[]).includes('registrar'));
+  const registrar=registrarEntity?.vcardArray?.[1]?.find(x=>x[0]==='fn')?.[3]||'Not disclosed';
+  return {domain,values,records:{A:get('A'),AAAA:get('AAAA'),NS:get('NS'),MX:mx},rdapStatus,registrar,registered:event('registration'),expires:event('expiration'),changed:event('last changed')};
+ }
+ function addLine(lines,label,value){lines.push(label+': '+value);}
+ async function generate(){
+  run.disabled=true;run.textContent='Checking public records…';download.disabled=true;latestReport='';host.replaceChildren();host.className='result show';
+  try{
+   const domains=[...new Set(input.value.split(/[\n,;]+/).map(normalise).filter(Boolean))];
+   if(domains.length<2||domains.length>5)throw new Error('Enter between 2 and 5 different domains.');
+   const checkedAt=new Date().toISOString();
+   const rows=await Promise.all(domains.map(inspect));
+   const lines=['CYBERSHIELD SA — PUBLIC RISK-EVIDENCE REPORT','Generated: '+checkedAt,'Domains checked: '+domains.join(', '),'','SCOPE AND LIMITATIONS','This is an automated summary of selected public DNS and RDAP records. It is not a security audit, malware scan, identity check, legal finding or proof of fraud. Records can change, be incomplete or be hidden by registry policy.'];
+   const shared=(field)=>{const map=new Map();rows.forEach(row=>row[field].forEach(v=>{if(!map.has(v))map.set(v,[]);map.get(v).push(row.domain);}));return [...map].filter(([,owners])=>owners.length>1);};
+   for(const row of rows){
+    lines.push('','DOMAIN: '+row.domain,'RDAP lookup: '+row.rdapStatus,'Registrar: '+row.registrar,'Registration date: '+row.registered,'Expiration date: '+row.expires,'Last changed: '+row.changed);
+    for(const type of ['A','AAAA','NS'])addLine(lines,type+' records',row.records[type].join(' | ')||'No records returned');
+    addLine(lines,'MX records',row.records.MX.map(x=>x.nullMx?'Null MX (priority 0; no email accepted)':x.raw).join(' | ')||'No records returned');
+    if(row.registered!=='Not disclosed'&&!Number.isNaN(Date.parse(row.registered))){
+     const ageDays=(Date.parse(checkedAt)-Date.parse(row.registered))/86400000;
+     if(ageDays>=0&&ageDays<30)lines.push('OBSERVATION: Registration date is less than 30 days before this check. This can justify additional verification, but new domains can be legitimate.');
+    }else lines.push('OBSERVATION: Registration date was not available. Missing or private registration data is not evidence of wrongdoing.');
+    if(row.records.MX.some(x=>x.nullMx))lines.push('OBSERVATION: Null MX is published. This indicates the domain declares that it does not accept email; it is not a fraud indicator by itself.');
+    if(!row.records.A.length&&!row.records.AAAA.length)lines.push('OBSERVATION: No A or AAAA address records were returned in this lookup. The domain may be inactive, configured differently or temporarily unavailable; this alone is not suspicious proof.');
+   }
+   lines.push('','CROSS-DOMAIN INFRASTRUCTURE COMPARISON');
+   const comparisons=[['Shared IPv4 addresses',shared('records').flatMap(()=>[])]]; // populated below from DNS rows
+   const overlaps=(selector)=>{const map=new Map();rows.forEach(row=>selector(row).forEach(v=>{if(!map.has(v))map.set(v,[]);map.get(v).push(row.domain);}));return [...map].filter(([,owners])=>owners.length>1);};
+   const sets=[
+    ['Shared IPv4 addresses',overlaps(r=>r.records.A)],
+    ['Shared nameservers',overlaps(r=>r.records.NS)],
+    ['Shared mail-server hostnames',overlaps(r=>r.records.MX.filter(x=>!x.nullMx&&x.host!=='.').map(x=>x.host))]
+   ];
+   let anyOverlap=false;
+   sets.forEach(([label,items])=>{lines.push(label+':');if(!items.length)lines.push('  None found in these lookups.');else{anyOverlap=true;items.forEach(([v,owners])=>lines.push('  '+v+' — '+owners.join(', ')));}});
+   if(anyOverlap)lines.push('OBSERVATION: Shared infrastructure can result from common hosting, DNS or email providers used by unrelated organisations. It is a lead for manual review, not proof that domains share an owner or are malicious.');
+   else lines.push('OBSERVATION: No shared A, NS or mail-server hostnames were found. This does not rule out other relationships.');
+   lines.push('','SAFE NEXT STEPS','1. Open the organisation’s official website by typing its known address yourself.','2. Verify payment, login or identity requests through a separate trusted channel.','3. Preserve suspicious messages and timestamps without forwarding private information.','4. Check relevant official advisories and report suspected fraud to the appropriate organisation or authorities.','5. Do not accuse, contact or attempt to access systems associated with a domain based on these records.','','SOURCES','Cloudflare public DNS-over-HTTPS: https://cloudflare-dns.com/dns-query','RDAP lookup service: https://rdap.org/','RDAP query standard (IETF RFC 9082): https://www.rfc-editor.org/rfc/rfc9082.html','','CyberShield SA is an independent public-awareness project, not a government agency.');
+   latestReport=lines.join('\n');download.disabled=false;
+   host.append(el('h3','','Evidence report ready'));
+   host.append(el('p','',domains.length+' domains checked. Evidence timestamp: '+checkedAt));
+   host.append(el('p','hint','No overall scam score is assigned. Review the observations and source records in context.'));
+   rows.forEach(row=>{const card=el('div','card');card.style.marginTop='12px';card.append(el('h4','',row.domain));card.append(el('p','hint','RDAP: '+row.rdapStatus+' · Registration: '+row.registered));card.append(el('p','hint','A: '+(row.records.A.join(' · ')||'None')+' · NS: '+(row.records.NS.join(' · ')||'None')));const flags=[];if(row.registered!=='Not disclosed'&&!Number.isNaN(Date.parse(row.registered))&&(Date.parse(checkedAt)-Date.parse(row.registered))/86400000<30)flags.push('Registration date is recent; verify independently.');if(row.records.MX.some(x=>x.nullMx))flags.push('Null MX: domain declares no email acceptance.');if(!row.records.A.length&&!row.records.AAAA.length)flags.push('No A/AAAA records returned.');card.append(el('p','',flags.length?flags.join(' '):'No specific review observation from these basic checks.'));host.append(card);});
+   const note=el('div','notice');note.textContent='Interpretation: these are observations, not a fraud verdict. Shared infrastructure and private or missing registration details are common for legitimate websites too.';host.append(note);
+  }catch(e){host.replaceChildren(el('h3','','Could not generate report'),el('p','',e.message||'Please try again later.'));}
+  finally{run.disabled=false;run.textContent='Generate evidence report';}
+ }
+ run.addEventListener('click',generate);
+ download.addEventListener('click',()=>{if(!latestReport)return;const blob=new Blob([latestReport],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cybershield-evidence-report.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
+ clear.addEventListener('click',()=>{input.value='';latestReport='';download.disabled=true;host.replaceChildren();host.className='result';});
+})();
+</script>
+
+</body></html>
