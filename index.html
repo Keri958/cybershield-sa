@@ -19,10 +19,10 @@
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s ease}
 .report-form{display:grid;gap:13px}.report-form label{display:grid;gap:6px;font-weight:650}.report-form input,.report-form select,.report-form textarea{width:100%;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:10px;padding:12px;font:inherit}.report-form textarea{min-height:120px}.report-status{padding:12px;border-radius:10px;background:#071a2c;border:1px solid var(--line);display:none}.report-status.show{display:block}.honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.lang{display:inline-block;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
 @media(max-width:760px){.alert-grid{grid-template-columns:1fr}}
-</style>
+.investigator-input{width:100%}</style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section>
 <section class="section" id="checker"><div class="eyebrow">Quick safety tool</div><h2>Suspicious message checker</h2><p class="sub">Paste the text of an SMS, email or WhatsApp message to look for common warning signs.</p><div class="checker"><label for="message"><strong>Message text</strong></label><p class="hint">Do not paste passwords, PINs, OTPs, full ID numbers, banking details or private personal information.</p><textarea id="message" maxlength="5000" placeholder="Example: Your parcel is on hold. Pay a small fee now using this link..."></textarea><div class="actions"><button class="btn primary" id="analyse">Analyse warning signs</button><button class="btn secondary" id="clear">Clear text</button></div><div class="result" id="result" aria-live="polite"></div><div class="notice"><strong>Important:</strong> This tool checks text patterns only. It cannot confirm whether a message, sender or website is genuine, and it does not open or scan links. When in doubt, contact the organisation using contact details from its official website or app.</div></div></section>
@@ -45,7 +45,21 @@
 <article class="alert-card"><div class="alert-meta">Cybersecurity Hub · Official guidance</div><h3>Fake links and requests for OTPs</h3><p>Be cautious of urgent messages asking you to update banking details, claim a prize or disclose a one-time PIN. A familiar logo or name does not prove that a message is genuine.</p><a href="https://www.cybersecurityhub.gov.za/node/12" target="_blank" rel="noopener noreferrer">Read Cybersecurity Hub tips ↗</a></article>
 <article class="alert-card"><div class="alert-meta">SAPS · Public safety guidance</div><h3>Fraud and impersonation warning signs</h3><p>Do not provide online banking IDs, passwords or PINs to anyone. If a message claims to come from an organisation, contact it through its official website or app.</p><a href="https://www.saps.gov.za/alert/safety_awareness_fraud_scams.php" target="_blank" rel="noopener noreferrer">Read SAPS fraud advice ↗</a></article>
 </div><div class="section" style="padding-bottom:0"><h3>Community scam warnings</h3><p class="sub">Warnings submitted by the public and edited by the CyberShield SA review team. Publication is not proof of criminal activity; use caution and verify independently.</p><div id="community-alerts" class="alert-grid"><p class="hint">Loading community warnings…</p></div></div><p class="hint" style="margin-top:14px">Editorial note: CyberShield SA is not a government agency. We link to public notices and do not independently investigate or confirm individual reports. An alert being absent here does not mean a message is safe.</p></section>
-<section class="section" id="isiZulu"><div class="eyebrow">Accessible safety guides</div><h2>Online safety / Ukuphepha ku-inthanethi</h2><p class="sub">Short practical reminders in English and isiZulu.</p><div class="grid">
+
+<section class="section" id="investigator">
+ <div class="eyebrow">Advanced investigation · Phase 2</div>
+ <h2>Scam website &amp; IP investigator</h2>
+ <p class="sub">Check publicly available domain and network information. This tool does not access the website itself, scan devices, or identify the person behind an IP address.</p>
+ <div class="checker">
+  <label for="investigate-domain"><strong>Website domain or URL</strong></label>
+  <input id="investigate-domain" type="text" maxlength="253" autocomplete="off" placeholder="example.co.za" style="width:100%;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:12px;padding:14px;font:inherit">
+  <p class="hint">Enter a domain you want to check. Do not enter passwords, private links, or account-specific URLs.</p>
+  <div class="actions"><button class="btn primary" id="investigate-btn" type="button">Investigate domain</button><button class="btn secondary" id="investigate-clear" type="button">Clear</button></div>
+  <div class="result" id="investigate-result" aria-live="polite"></div>
+  <p class="hint">Privacy: the domain you submit is sent to public DNS, domain-registration (RDAP), and IP-geolocation lookup providers to retrieve their public records. It is not submitted to CyberShield SA's scam-report database. Results can be incomplete or inaccurate.</p>
+ </div>
+</section>
+\n<section class="section" id="isiZulu"><div class="eyebrow">Accessible safety guides</div><h2>Online safety / Ukuphepha ku-inthanethi</h2><p class="sub">Short practical reminders in English and isiZulu.</p><div class="grid">
 <article class="card"><span class="lang">English</span><h3>Never share your OTP</h3><p>Never give your one-time PIN, password or banking PIN to someone who contacts you.</p><span class="lang">IsiZulu</span><h3>Ungalokothi wabelane nge-OTP yakho</h3><p>Unganiki muntu okuthinta ngefoni noma ngomlayezo i-OTP, iphasiwedi noma i-PIN yasebhange.</p></article>
 <article class="card"><span class="lang">English</span><h3>Check before you click</h3><p>Do not rush to open links in unexpected messages. Visit the official website yourself.</p><span class="lang">IsiZulu</span><h3>Hlola ngaphambi kokuchofoza</h3><p>Ungasheshi uvule izixhumanisi ezisemilayezweni obungayilindele. Vakashela iwebhusayithi esemthethweni ngokwakho.</p></article>
 <article class="card"><span class="lang">English</span><h3>Verify urgent requests</h3><p>If someone asks for money or personal details urgently, contact them through a trusted number you already know.</p><span class="lang">IsiZulu</span><h3>Qinisekisa izicelo eziphuthumayo</h3><p>Uma umuntu ecela imali noma imininingwane yakho ngokuphuthuma, mthinte ngenombolo ethembekile osuyaziyo.</p></article>
@@ -157,4 +171,79 @@ if(reportForm){
  }
 })();
 </script>
-</body></html>
+
+<script type="module">
+(()=>{
+ const field=document.getElementById('investigate-domain');
+ const button=document.getElementById('investigate-btn');
+ const clear=document.getElementById('investigate-clear');
+ const host=document.getElementById('investigate-result');
+ if(!field||!button||!host)return;
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ const section=(heading,items)=>{const wrap=el('div');wrap.append(el('h3','',heading));if(!items.length){wrap.append(el('p','hint','No records returned.'));}else{const ul=el('ul');items.forEach(v=>ul.append(el('li','',String(v))));wrap.append(ul);}host.append(wrap);};
+ function validPublicIPv4(ip){
+  const p=ip.split('.').map(Number);if(p.length!==4||p.some(n=>!Number.isInteger(n)||n<0||n>255))return false;
+  const [a,b]=p;
+  return !(a===0||a===10||a===127||a>=224||(a===169&&b===254)||(a===172&&b>=16&&b<=31)||(a===192&&b===168)||(a===100&&b>=64&&b<=127));
+ }
+ function cleanDomain(raw){
+  let value=raw.trim();if(!value)return '';
+  if(value.includes('@'))throw new Error('Enter a domain or website URL, not an email address.');
+  if(!/^[a-z0-9.-]+$/i.test(value)&&!/^https?:\/\//i.test(value))throw new Error('Enter a valid domain name, such as example.co.za.');
+  let parsed;
+  try{parsed=new URL(/^https?:\/\//i.test(value)?value:'https://'+value);}catch{throw new Error('That domain or URL is not valid.');}
+  if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')throw new Error('Only ordinary website domains are supported.');
+  if(parsed.username||parsed.password)throw new Error('URLs containing login details are not accepted.');
+  const domain=parsed.hostname.toLowerCase().replace(/\.$/,'');
+  if(domain.length>253||domain==='localhost'||!domain.includes('.')||domain.split('.').some(x=>!x||x.length>63||! /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(x)))throw new Error('Enter a public internet domain, such as example.co.za.');
+  if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(domain))throw new Error('Enter a domain name, not a raw IP address.');
+  return domain;
+ }
+ async function dns(domain,type){
+  const u='https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+type;
+  const r=await fetch(u,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw new Error('DNS lookup unavailable');
+  const j=await r.json();return (j.Answer||[]).map(x=>x.data).filter(Boolean).slice(0,12);
+ }
+ async function investigate(){
+  button.disabled=true;button.textContent='Investigating…';host.replaceChildren();host.className='result show';
+  try{
+   const domain=cleanDomain(field.value);
+   if(!domain)throw new Error('Enter a domain first.');
+   host.append(el('h3','','Investigation: '+domain));
+   host.append(el('p','hint','Retrieving public DNS, registration and network records…'));
+   const types=['A','AAAA','MX','NS','CNAME'];
+   const results=await Promise.all(types.map(async type=>({type,values:await dns(domain,type).catch(()=>[])})));
+   host.replaceChildren(el('h3','','Investigation results: '+domain));
+   const ips=results.filter(x=>x.type==='A'||x.type==='AAAA').flatMap(x=>x.values);
+   section('DNS records',results.map(x=>x.type+': '+(x.values.length?x.values.join(' · '):'No records returned')));
+   try{
+    const rr=await fetch('https://rdap.org/domain/'+encodeURIComponent(domain),{headers:{accept:'application/rdap+json, application/json'},signal:AbortSignal.timeout(12000)});
+    if(rr.ok){
+     const rd=await rr.json();const registrar=rd.entities?.flatMap(e=>e.vcardArray?.[1]||[]).find(x=>x[0]==='fn')?.[3];
+     const events=(rd.events||[]).filter(e=>['registration','expiration','last changed'].includes(e.eventAction)).map(e=>e.eventAction+': '+e.eventDate);
+     section('Domain registration (RDAP)',[registrar?'Registrar: '+registrar:'Registrar: not disclosed',...events].slice(0,5));
+    }else section('Domain registration (RDAP)',['Registration data unavailable from the lookup provider.']);
+   }catch{section('Domain registration (RDAP)',['Lookup timed out or was unavailable.']);}
+   const publicIPs=ips.filter(validPublicIPv4);
+   if(publicIPs.length){
+    const unique=[...new Set(publicIPs)].slice(0,4);
+    for(const ip of unique){
+     try{
+      const gr=await fetch('https://ipwho.is/'+encodeURIComponent(ip),{signal:AbortSignal.timeout(10000)});
+      const geo=await gr.json();
+      if(geo.success!==false)section('IP intelligence · '+ip,[['Approximate location',[geo.city,geo.region,geo.country].filter(Boolean).join(', ')],['Network / ISP',geo.connection?.isp],['Organisation',geo.connection?.org],['ASN',geo.connection?.asn?'AS'+geo.connection.asn: null]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]));
+      else section('IP intelligence · '+ip,['Geolocation provider did not return details.']);
+     }catch{section('IP intelligence · '+ip,['Geolocation lookup unavailable.']);}
+    }
+   }else section('IP intelligence',['No public IPv4 address was returned. IPv6 addresses may be listed in DNS but are not geolocated by this first version.']);
+   const note=el('div','notice');note.textContent='Important limitations: an IP address usually identifies network infrastructure, not a person. Geolocation is approximate; hosting providers, shared servers, VPNs and proxies can mislead. These results are clues, not proof of fraud or criminal identity. Do not confront or accuse anyone based on this report.';host.append(note);
+  }catch(e){host.replaceChildren(el('h3','','Could not complete lookup'),el('p','',e.message||'Please try again later.'));}
+  finally{button.disabled=false;button.textContent='Investigate domain';}
+ }
+ button.addEventListener('click',investigate);
+ field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();investigate();}});
+ clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';field.focus();});
+})();
+</script>
+\n</body></html>
