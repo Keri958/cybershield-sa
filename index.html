@@ -384,7 +384,6 @@ if(reportForm){
    const checkedAt=new Date().toISOString();
    const rows=await Promise.all(domains.map(inspect));
    const lines=['CYBERSHIELD SA — PUBLIC RISK-EVIDENCE REPORT','Generated: '+checkedAt,'Domains checked: '+domains.join(', '),'','SCOPE AND LIMITATIONS','This is an automated summary of selected public DNS and RDAP records. It is not a security audit, malware scan, identity check, legal finding or proof of fraud. Records can change, be incomplete or be hidden by registry policy.'];
-   const shared=(field)=>{const map=new Map();rows.forEach(row=>row[field].forEach(v=>{if(!map.has(v))map.set(v,[]);map.get(v).push(row.domain);}));return [...map].filter(([,owners])=>owners.length>1);};
    for(const row of rows){
     lines.push('','DOMAIN: '+row.domain,'RDAP lookup: '+row.rdapStatus,'Registrar: '+row.registrar,'Registration date: '+row.registered,'Expiration date: '+row.expires,'Last changed: '+row.changed);
     for(const type of ['A','AAAA','NS'])addLine(lines,type+' records',row.records[type].join(' | ')||'No records returned');
@@ -397,7 +396,6 @@ if(reportForm){
     if(!row.records.A.length&&!row.records.AAAA.length)lines.push('OBSERVATION: No A or AAAA address records were returned in this lookup. The domain may be inactive, configured differently or temporarily unavailable; this alone is not suspicious proof.');
    }
    lines.push('','CROSS-DOMAIN INFRASTRUCTURE COMPARISON');
-   const comparisons=[['Shared IPv4 addresses',shared('records').flatMap(()=>[])]]; // populated below from DNS rows
    const overlaps=(selector)=>{const map=new Map();rows.forEach(row=>selector(row).forEach(v=>{if(!map.has(v))map.set(v,[]);map.get(v).push(row.domain);}));return [...map].filter(([,owners])=>owners.length>1);};
    const sets=[
     ['Shared IPv4 addresses',overlaps(r=>r.records.A)],
