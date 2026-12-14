@@ -14,6 +14,8 @@ A mobile-friendly, independent South African digital-safety awareness project.
 - Browser-generated risk-evidence reports.
 - Searchable CISA Known Exploited Vulnerabilities catalogue.
 - Curated South African cyber threat and fraud advisories with keyword search, topic filters and links to original official notices (not a live feed).
+- Public Trust Centre with project identity, tool/data-flow disclosures, correction and privacy-request instructions.
+- Standalone Privacy Notice, Terms of Use and Editorial Standards & Corrections Policy (`/privacy.html`, `/terms.html`, `/editorial-standards.html`).
 
 ## Admin review
 
@@ -28,6 +30,10 @@ The private admin dashboard is available at `/admin.html`. Access is restricted 
 - Shared infrastructure, domain age, vulnerability records and other technical observations are clues, not proof of fraud or attribution.
 - IP geolocation is approximate and generally identifies network infrastructure, not an individual.
 - CISA KEV records describe known exploited software vulnerabilities; they are not scam-domain verdicts.
+
+## Trust and accountability
+
+The Trust Centre is linked from the public homepage. It explains the project's independent status, what each tool sends to external providers, the private report workflow, and the current limits of the public contact process. No fixed report-retention period, dedicated public support email or staffed phone line is currently published; the site states these limitations rather than implying they exist.
 
 ## Deployment
 
