@@ -1,24 +1,37 @@
 # CyberShield SA
 
-A mobile-friendly South African digital-safety awareness website.
+A mobile-friendly, independent South African digital-safety awareness project.
 
-## Current features
-- Local, in-browser suspicious-message warning-sign checker.
-- Practical personal and small-business security guidance.
-- Links to official South African reporting and information resources.
-- No accounts, tracking, database, or server-side message processing.
+## Public features
 
-## Important limitations
-The checker is educational pattern matching only. It does not verify senders, scan URLs, query threat-intelligence databases, or certify that a message or website is safe. Do not paste passwords, OTPs, identity numbers, or financial details.
+- In-browser suspicious-message warning-sign checker.
+- Practical personal, WhatsApp and small-business security guidance, including English and isiZulu content.
+- Private scam-report submission with server-side validation and rate limiting.
+- Admin-reviewed community warnings; reports are never published automatically.
+- Searchable community scam-alert history with keyword search and category filtering (latest 100 published alerts loaded).
+- Public domain and IP intelligence lookups using DNS, RDAP and IP-geolocation providers.
+- Domain infrastructure comparison for shared DNS records.
+- Browser-generated risk-evidence reports.
+- Searchable CISA Known Exploited Vulnerabilities catalogue.
+
+## Admin review
+
+The private admin dashboard is available at `/admin.html`. Access is restricted by server-side checks against the approved administrator list. A reviewed report must be converted into a separate edited alert draft before deliberate publication. Published alerts can be retracted.
+
+## Privacy and limitations
+
+- Do not submit passwords, PINs, OTPs, identity numbers, banking details, or private account links.
+- Scam reports are stored privately for review. Public alerts contain edited summaries and should not contain personal information.
+- Domain lookups send the entered domain to the named public lookup providers. Evidence reports are generated in the browser and are not submitted to the report database.
+- The message checker is educational pattern matching, not sender verification or a malware scan.
+- Shared infrastructure, domain age, vulnerability records and other technical observations are clues, not proof of fraud or attribution.
+- IP geolocation is approximate and generally identifies network infrastructure, not an individual.
+- CISA KEV records describe known exploited software vulnerabilities; they are not scam-domain verdicts.
 
 ## Deployment
-This is a static HTML site. It can be deployed on Vercel by importing this GitHub repository. No build command or environment variables are required.
 
-## Roadmap
-- Review and verify South African scam alerts before publication.
-- Add isiZulu safety guides.
-- Add an opt-in, privacy-conscious URL reputation lookup using a trusted provider, only after reviewing its privacy and free-tier terms.
-- Add a small-business self-assessment with clear, non-certifying results.
+The site is a static HTML project deployed through Vercel from this GitHub repository. The report submission and administrator workflows use Supabase Edge Functions and database policies. Public browser code uses only a Supabase publishable key; privileged service-role credentials must never be placed in the repository.
 
 ## Disclaimer
-Independent public-awareness project. Not an emergency-response service, security certification, legal advice, or a substitute for a qualified cybersecurity professional.
+
+CyberShield SA is an independent public-awareness project, not a government agency, emergency-response service, security certification, legal service, or substitute for a qualified cybersecurity professional. Verify important claims with the original source.
