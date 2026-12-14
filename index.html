@@ -22,7 +22,7 @@
 .investigator-input{width:100%}</style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#kev-catalogue">Vulnerability catalogue</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section>
 <section class="section" id="checker"><div class="eyebrow">Quick safety tool</div><h2>Suspicious message checker</h2><p class="sub">Paste the text of an SMS, email or WhatsApp message to look for common warning signs.</p><div class="checker"><label for="message"><strong>Message text</strong></label><p class="hint">Do not paste passwords, PINs, OTPs, full ID numbers, banking details or private personal information.</p><textarea id="message" maxlength="5000" placeholder="Example: Your parcel is on hold. Pay a small fee now using this link..."></textarea><div class="actions"><button class="btn primary" id="analyse">Analyse warning signs</button><button class="btn secondary" id="clear">Clear text</button></div><div class="result" id="result" aria-live="polite"></div><div class="notice"><strong>Important:</strong> This tool checks text patterns only. It cannot confirm whether a message, sender or website is genuine, and it does not open or scan links. When in doubt, contact the organisation using contact details from its official website or app.</div></div></section>
@@ -85,6 +85,22 @@
   <div class="actions"><button class="btn primary" id="evidence-run" type="button">Generate evidence report</button><button class="btn secondary" id="evidence-download" type="button" disabled>Save report (.txt)</button><button class="btn secondary" id="evidence-clear" type="button">Clear</button></div>
   <div class="result" id="evidence-result" aria-live="polite"></div>
   <p class="hint">Privacy: domains are sent to Cloudflare DNS and rdap.org for public lookups. The report is generated in your browser and is not submitted to the CyberShield SA report database. Avoid private or account-specific domains.</p>
+ </div>
+</section>
+
+
+<section class="section" id="kev-catalogue">
+ <div class="eyebrow">Threat intelligence · Phase 4</div>
+ <h2>Known Exploited Vulnerabilities</h2>
+ <p class="sub">Search CISA's public catalogue for software vulnerabilities that have evidence of exploitation. This is a software-security check, not a phishing-domain or scam verdict.</p>
+ <div class="checker">
+  <label for="kev-search"><strong>Search by CVE ID, software vendor or product</strong></label>
+  <input id="kev-search" type="search" maxlength="120" autocomplete="off" placeholder="Example: CVE-2021-44228 or Microsoft" style="width:100%;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:12px;padding:14px;font:inherit">
+  <p class="hint">The catalogue is downloaded only when you press the button. It may use mobile data. Search results are limited to 15 entries at a time.</p>
+  <div class="actions"><button class="btn primary" id="kev-load" type="button">Load and search catalogue</button><button class="btn secondary" id="kev-clear" type="button">Clear</button></div>
+  <div class="result" id="kev-result" aria-live="polite"></div>
+  <p class="hint">Source: CISA Known Exploited Vulnerabilities catalogue, served from CISA's official GitHub repository. No account or API key is required. A catalogue match means CISA lists the vulnerability as exploited; it does not prove that a particular website or device is compromised.</p>
+  <p class="hint"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA catalogue information</a> · <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json" target="_blank" rel="noopener noreferrer">Open source JSON data</a></p>
  </div>
 </section>
 
@@ -419,6 +435,63 @@ if(reportForm){
  run.addEventListener('click',generate);
  download.addEventListener('click',()=>{if(!latestReport)return;const blob=new Blob([latestReport],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cybershield-evidence-report.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);});
  clear.addEventListener('click',()=>{input.value='';latestReport='';download.disabled=true;host.replaceChildren();host.className='result';});
+})();
+</script>
+
+
+<script type="module">
+(()=>{
+ const field=document.getElementById('kev-search'),button=document.getElementById('kev-load'),clear=document.getElementById('kev-clear'),host=document.getElementById('kev-result');
+ if(!field||!button||!clear||!host)return;
+ const source='https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json';
+ let catalogue=null;
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ function showMatches(){
+  const q=field.value.trim().toLowerCase();
+  if(!q){host.replaceChildren(el('p','hint','Enter a CVE ID, vendor or product name to search the catalogue.'));return;}
+  const list=catalogue.vulnerabilities||[];
+  const matches=list.filter(v=>[v.cveID,v.vendorProject,v.product,v.vulnerabilityName,v.shortDescription].some(x=>String(x||'').toLowerCase().includes(q))).slice(0,15);
+  host.replaceChildren(el('h3','','Search results: '+matches.length+(matches.length===15?' (showing first 15)':'')));
+  if(!matches.length){host.append(el('p','hint','No matching entry was found in this catalogue search. This does not mean the software is safe or free from vulnerabilities.'));return;}
+  matches.forEach(v=>{
+   const card=el('article','card');card.style.marginTop='12px';
+   const title=el('h3','',String(v.cveID||'CVE entry'));
+   card.append(title);
+   card.append(el('p','',String(v.vendorProject||'Vendor not listed')+' · '+String(v.product||'Product not listed')));
+   if(v.vulnerabilityName)card.append(el('p','',String(v.vulnerabilityName)));
+   if(v.shortDescription)card.append(el('p','hint',String(v.shortDescription)));
+   const meta=[];
+   if(v.dateAdded)meta.push('Added: '+v.dateAdded);
+   if(v.dueDate)meta.push('Remediation due: '+v.dueDate);
+   if(v.knownRansomwareCampaignUse)meta.push('Known ransomware campaign use: '+v.knownRansomwareCampaignUse);
+   if(v.requiredAction)meta.push('Required action: '+v.requiredAction);
+   if(meta.length)card.append(el('p','hint',meta.join(' · ')));
+   if(v.notes)card.append(el('p','hint','Notes: '+v.notes));
+   host.append(card);
+  });
+  const note=el('div','notice');note.textContent='Interpretation: CISA includes these CVEs because they are known to have been exploited. Check the affected product and version against the vendor advisory. A CVE listing alone does not show that your device or a website is affected.';host.append(note);
+ }
+ async function load(){
+  button.disabled=true;button.textContent=catalogue?'Searching…':'Downloading catalogue…';host.replaceChildren();host.className='result show';
+  try{
+   if(!catalogue){
+    const response=await fetch(source,{headers:{accept:'application/json'},signal:AbortSignal.timeout(30000),cache:'no-cache'});
+    if(!response.ok)throw new Error('The public catalogue could not be downloaded (HTTP '+response.status+'). Try again later.');
+    const data=await response.json();
+    if(!data||!Array.isArray(data.vulnerabilities))throw new Error('The source returned an unexpected data format.');
+    catalogue=data;
+   }
+   const total=catalogue.count??catalogue.vulnerabilities.length;
+   host.append(el('p','hint','Source catalogue loaded · '+total+' entries · Version '+String(catalogue.catalogVersion||'not supplied')+' · Released '+String(catalogue.dateReleased||'date not supplied')));
+   showMatches();
+  }catch(error){
+   host.replaceChildren(el('h3','','Catalogue unavailable'),el('p','',error.message||'Could not load the catalogue. Check your connection and try again.'));
+   const link=el('p','hint');const a=el('a','', 'Open the public JSON source directly');a.href=source;a.target='_blank';a.rel='noopener noreferrer';link.append(a);host.append(link);
+  }finally{button.disabled=false;button.textContent=catalogue?'Search loaded catalogue':'Load and search catalogue';}
+ }
+ button.addEventListener('click',load);
+ field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();load();}});
+ clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';field.focus();});
 })();
 </script>
 
