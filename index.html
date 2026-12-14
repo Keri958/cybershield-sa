@@ -19,13 +19,80 @@
 .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s ease}
 .report-form{display:grid;gap:13px}.report-form label{display:grid;gap:6px;font-weight:650}.report-form input,.report-form select,.report-form textarea{width:100%;background:#061528;border:1px solid #2c4c6b;color:var(--text);border-radius:10px;padding:12px;font:inherit}.report-form textarea{min-height:120px}.report-status{padding:12px;border-radius:10px;background:#071a2c;border:1px solid var(--line);display:none}.report-status.show{display:block}.honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.lang{display:inline-block;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
 @media(max-width:760px){.alert-grid{grid-template-columns:1fr}}
-.investigator-input{width:100%}</style>
+.investigator-input{width:100%}
+.learning-list{display:grid;gap:12px}
+.learning-lesson{background:linear-gradient(150deg,#102944,#0a1b2e);border:1px solid var(--line);border-radius:15px;padding:17px}
+.learning-lesson summary{cursor:pointer;font-weight:750;line-height:1.5}
+.learning-lesson summary::marker{color:var(--cyan)}
+.learning-lesson p{color:var(--muted);font-size:14px}
+.learning-lesson h3{margin:12px 0 5px;font-size:16px}
+.lesson-check{display:grid;gap:9px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#071a2c}
+.lesson-check select{width:100%;padding:11px;border-radius:9px;border:1px solid #2c4c6b;background:#061528;color:var(--text);font:inherit}
+.lesson-check button{justify-self:start}
+.lesson-feedback{min-height:22px;font-size:13px;color:var(--cyan)}
+</style>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#kev-catalogue">Vulnerability catalogue</a><a href="#threat-advisories">Threat advisories</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
+<header class="wrap top"><a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a><nav class="nav"><a href="#checker">Scam checker</a><a href="#alerts">Scam alerts</a><a href="#investigator">Investigator</a><a href="#network-intel">Network intelligence</a><a href="#evidence-report">Evidence report</a><a href="#kev-catalogue">Vulnerability catalogue</a><a href="#threat-advisories">Threat advisories</a><a href="#learning-centre">Learning centre</a><a href="#protect">Protect yourself</a><a href="#isiZulu">IsiZulu</a><a href="#business-check">Business check</a><a href="#report">Report a scam</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Digital safety for South Africa</div><h1>Pause. Check.<br><span style="color:var(--cyan)">Stay protected.</span></h1><p>Practical, free guidance to help you recognise online scams, secure your accounts and make safer decisions online.</p><div class="actions"><a class="btn primary" href="#checker">Check a suspicious message ↓</a><a class="btn secondary" href="#protect">Explore safety guides</a></div><p><span class="pill">Free public resource</span> <span class="pill">Mobile-friendly</span> <span class="pill">Privacy-first demo</span></p></section>
 <section class="section" id="checker"><div class="eyebrow">Quick safety tool</div><h2>Suspicious message checker</h2><p class="sub">Paste the text of an SMS, email or WhatsApp message to look for common warning signs.</p><div class="checker"><label for="message"><strong>Message text</strong></label><p class="hint">Do not paste passwords, PINs, OTPs, full ID numbers, banking details or private personal information.</p><textarea id="message" maxlength="5000" placeholder="Example: Your parcel is on hold. Pay a small fee now using this link..."></textarea><div class="actions"><button class="btn primary" id="analyse">Analyse warning signs</button><button class="btn secondary" id="clear">Clear text</button></div><div class="result" id="result" aria-live="polite"></div><div class="notice"><strong>Important:</strong> This tool checks text patterns only. It cannot confirm whether a message, sender or website is genuine, and it does not open or scan links. When in doubt, contact the organisation using contact details from its official website or app.</div></div></section>
+
+<section class="section" id="learning-centre">
+ <div class="eyebrow">Learn · Practise · Protect</div>
+ <h2>Cybersecurity Learning Centre</h2>
+ <p class="sub">Free beginner lessons for everyday online safety in South Africa. Open a lesson, read the example and answer its quick check. Your answers stay on this page and are not saved or sent anywhere.</p>
+ <div class="learning-list">
+  <details class="learning-lesson">
+   <summary>1. Recognise phishing messages and calls</summary>
+   <h3>What to look for</h3>
+   <p>Phishing is a message or call designed to trick you into revealing information, opening a harmful link or sending money. Warning signs include unexpected urgency, threats, prizes you did not enter, unusual payment requests, spelling or address mismatches, and requests for passwords or OTPs.</p>
+   <p><strong>Example:</strong> “Your bank account will be blocked today. Confirm your PIN at this link.” Do not use the link or reply. Contact your bank through its official app or a number you already trust.</p>
+   <p><strong>IsiZulu:</strong> Imiyalezo esheshayo ekucindezelayo noma ecela i-OTP, iphasiwedi noma imali ingaba wuphawu lomkhonyovu. Qinisekisa ngomthombo osemthethweni ngaphambi kokuphendula.</p>
+   <div class="lesson-check"><strong>Quick check: A message threatens to close your account unless you click a link. What should you do?</strong><select aria-label="Phishing knowledge check"><option value="">Choose an answer</option><option value="a">Click quickly to prevent closure</option><option value="b">Ignore the link and contact the organisation using trusted details</option><option value="c">Forward the link to friends</option></select><button class="btn secondary lesson-check-button" data-answer="b">Check answer</button><div class="lesson-feedback" aria-live="polite"></div></div>
+  </details>
+  <details class="learning-lesson">
+   <summary>2. Check whether a website address looks suspicious</summary>
+   <h3>Read the address carefully</h3>
+   <p>Scam sites may use misspellings, extra words, unusual endings or addresses that imitate a real brand. A padlock or HTTPS means the connection is encrypted; it does not prove the business is genuine. Avoid links in unexpected messages and type the organisation's known address yourself.</p>
+   <p><strong>Example:</strong> A message claims to be from a bank but sends you to a domain with extra words or spelling changes. Stop and find the bank's official website independently.</p>
+   <p><strong>IsiZulu:</strong> Funda ikheli lewebhusayithi ngokucophelela. Uphawu lwe-padlock aluqinisekisi ukuthi iwebhusayithi ithembekile. Vakashela ikheli elisemthethweni ngokwakho.</p>
+   <div class="lesson-check"><strong>Quick check: Does HTTPS or a padlock prove that a website is genuine?</strong><select aria-label="Website knowledge check"><option value="">Choose an answer</option><option value="a">Yes, always</option><option value="b">Only on mobile phones</option><option value="c">No; it protects the connection but does not prove the site is trustworthy</option></select><button class="btn secondary lesson-check-button" data-answer="c">Check answer</button><div class="lesson-feedback" aria-live="polite"></div></div>
+  </details>
+  <details class="learning-lesson">
+   <summary>3. Protect your WhatsApp account</summary>
+   <h3>Keep control of your account</h3>
+   <p>Never share the six-digit registration code or two-step verification PIN. Turn on WhatsApp two-step verification and add a recovery email you control. Review Linked devices and log out any device you do not recognise. Be cautious of messages asking you to vote, scan a QR code or “verify” your account.</p>
+   <p><strong>If you lose access:</strong> Try to register your number again in the official WhatsApp app, secure your email and contact WhatsApp through its official help centre. Warn contacts through another trusted channel.</p>
+   <p><strong>IsiZulu:</strong> Ungabelani ngekhodi ye-WhatsApp noma i-PIN yokuqinisekisa ngezinyathelo ezimbili. Hlola amadivayisi axhunyiwe njalo.</p>
+   <div class="lesson-check"><strong>Quick check: Someone asks you to send them your WhatsApp registration code. What do you do?</strong><select aria-label="WhatsApp knowledge check"><option value="">Choose an answer</option><option value="a">Share it if they say they are helping</option><option value="b">Never share it; keep the code private</option><option value="c">Post it in a group</option></select><button class="btn secondary lesson-check-button" data-answer="b">Check answer</button><div class="lesson-feedback" aria-live="polite"></div></div>
+  </details>
+  <details class="learning-lesson">
+   <summary>4. Create and protect strong passwords</summary>
+   <h3>Use unique passwords and extra protection</h3>
+   <p>Use a long, unique password or passphrase for every important account. Do not reuse your banking, email and social media passwords. A reputable password manager can help create and store unique passwords. Turn on multi-factor authentication, preferably an authenticator app or passkey where available. Never tell anyone an OTP.</p>
+   <p><strong>IsiZulu:</strong> Sebenzisa iphasiwedi ende nehlukile ku-akhawunti ngayinye. Ungaphindi usebenzise iphasiwedi efanayo kuma-akhawunti akho.</p>
+   <div class="lesson-check"><strong>Quick check: Which password habit is safest?</strong><select aria-label="Password knowledge check"><option value="">Choose an answer</option><option value="a">Use the same easy password everywhere</option><option value="b">Use a unique, long password for each account</option><option value="c">Share passwords with a friend for backup</option></select><button class="btn secondary lesson-check-button" data-answer="b">Check answer</button><div class="lesson-feedback" aria-live="polite"></div></div>
+  </details>
+  <details class="learning-lesson">
+   <summary>5. Avoid fake job and investment offers</summary>
+   <h3>Be careful with money-making promises</h3>
+   <p>Be suspicious of jobs that require an upfront fee, ask you to receive or move money, or promise high pay for almost no work. Verify the company and vacancy using independently found contact details. Investment offers promising guaranteed or unusually high returns, pressuring you to recruit others, or demanding crypto transfers are major warning signs. Never invest money you cannot afford to lose.</p>
+   <p><strong>IsiZulu:</strong> Qaphela imisebenzi ecela imali yokubhalisa noma ethembisa umholo omkhulu ngaphandle komsebenzi ocacile. Hlola inkampani nomsebenzi ngaphambi kokuthumela imali noma imininingwane.</p>
+   <div class="lesson-check"><strong>Quick check: A recruiter says you must pay a registration fee before you can start earning. What is safest?</strong><select aria-label="Job scam knowledge check"><option value="">Choose an answer</option><option value="a">Pay immediately</option><option value="b">Borrow money to pay</option><option value="c">Do not pay; independently verify the employer and vacancy</option></select><button class="btn secondary lesson-check-button" data-answer="c">Check answer</button><div class="lesson-feedback" aria-live="polite"></div></div>
+  </details>
+  <details class="learning-lesson">
+   <summary>6. What to do if you have been scammed</summary>
+   <h3>Act quickly and preserve evidence</h3>
+   <p><strong>1.</strong> Contact your bank immediately using its official app or trusted number if money or banking details are involved. Ask it to secure affected accounts and cards. <strong>2.</strong> Change compromised passwords from a trusted device and sign out unknown sessions. <strong>3.</strong> Save messages, phone numbers, dates, website addresses and payment references; do not edit the evidence. <strong>4.</strong> Report suspected criminal activity to SAPS and the relevant platform. <strong>5.</strong> Warn contacts if your account may be impersonated.</p>
+   <p>Do not pay anyone who promises to recover your money for an upfront fee. Recovery scams often target people who have already lost money.</p>
+   <p><strong>IsiZulu:</strong> Uma ukhohlisiwe, xhumana nebhange ngokushesha usebenzisa inombolo esemthethweni. Gcina ubufakazi, shintsha amaphasiwedi athintekile bese ubika udaba emaphoyiseni.</p>
+   <div class="lesson-check"><strong>Quick check: You sent money to a suspected scammer. What should you do first?</strong><select aria-label="Incident response knowledge check"><option value="">Choose an answer</option><option value="a">Contact your bank immediately through an official channel</option><option value="b">Pay a recovery agent who contacted you</option><option value="c">Delete all messages and wait</option></select><button class="btn secondary lesson-check-button" data-answer="a">Check answer</button><div class="lesson-feedback" aria-live="polite"></div></div>
+  </details>
+ </div>
+ <div class="notice"><strong>Learning Centre disclaimer:</strong> These lessons are general awareness, not legal advice, a security audit or emergency-response service. Procedures can vary by bank, platform and incident. Use official support channels and verify current instructions.</div>
+</section>
+
 <section class="section" id="protect"><div class="eyebrow">Everyday protection</div><h2>Protect your digital life</h2><p class="sub">A few habits can make it much harder for criminals to take over your accounts.</p><div class="grid">
 <article class="card"><div class="ico">🔐</div><h3>Secure your accounts</h3><p>Use a different, strong password for each important account. Turn on two-step verification wherever it is available. Never share an OTP.</p></article>
 <article class="card"><div class="ico">💬</div><h3>Stay safer on WhatsApp</h3><p>Enable two-step verification, protect your email account and never share registration codes. Verify unusual requests by calling the person directly.</p></article>
@@ -605,4 +672,23 @@ if(reportForm){
  filter();
 })();
 </script>
+
+<script>
+(()=>{
+ document.querySelectorAll('.lesson-check-button').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const panel=button.closest('.lesson-check');
+   const select=panel.querySelector('select');
+   const feedback=panel.querySelector('.lesson-feedback');
+   if(!select.value){feedback.textContent='Choose an answer first.';return;}
+   if(select.value===button.dataset.answer){
+    feedback.textContent='Correct. Well done!';
+   }else{
+    feedback.textContent='Not quite. Review the lesson and try again.';
+   }
+  });
+ });
+})();
+</script>
+
 </body></html>
