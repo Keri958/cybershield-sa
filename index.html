@@ -1245,6 +1245,25 @@ if(reportForm){
     row('HTTPS homepage','A browser request reached the HTTPS address (HTTP '+response.status+'). This does not assess page content, certificates in depth, malware or security configuration.');
     ['strict-transport-security','content-security-policy','x-content-type-options','referrer-policy'].forEach(h=>row('Response header: '+h,response.headers.get(h)?'Present':'Not visible to this browser request. Cross-origin restrictions may hide headers.'));
    }catch(e){row('HTTPS homepage','Not assessed: the browser could not read a response ('+e.message+'). Many sites block cross-origin browser reads. This is an inspection limitation, not evidence that HTTPS is broken, the site is offline or the site is malicious.');}
+   add(host,'p','Checking a public phishing-intelligence source…','hint');
+   try{
+    const intelResponse=await timedFetch('https://npqhprasudcclalwprqi.supabase.co/functions/v1/phishstats-lookup',{
+     method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_i1d8SHwuqrLxXjF4_r6w4w_cRXLiyTs','Authorization':'Bearer sb_publishable_i1d8SHwuqrLxXjF4_r6w4w_cRXLiyTs'},
+     body:JSON.stringify({domain:target.host})
+    },10000);
+    const intel=await intelResponse.json();
+    if(!intelResponse.ok)throw new Error(intel.error||('HTTP '+intelResponse.status));
+    if(intel.status==='listed'){
+     row('PhishStats threat-intelligence match','MATCH: '+intel.matchCount+' record(s) returned for this domain or its subdomains. Treat this as a serious warning and do not visit the reported address or enter information. Community intelligence can contain errors; verify with the source.');
+     (intel.matches||[]).forEach((match,index)=>row('PhishStats record '+(index+1),(match.title?match.title+' · ':'')+'Host: '+match.matchedHost+' · Date: '+(match.date||'not supplied')+' · Country: '+(match.country||'not supplied')+' · Source record ID: '+(match.id??'not supplied')));
+    }else{
+     row('PhishStats threat-intelligence lookup','No matching record was returned in this limited query sample. This is not a clean bill of health: the source may not know about the domain, and phishing records can be incomplete or delayed.');
+    }
+    add(host,'p','Threat-intelligence source: PhishStats · '+new Date(intel.checkedAt).toLocaleString()+(intel.cached?' · cached lookup':''),'hint');
+   }catch(e){
+    row('PhishStats threat-intelligence lookup','Unavailable: '+(e.message||'The source could not be checked')+'. No conclusion can be drawn from this failed lookup.');
+   }
+   add(host,'p','Threat-intelligence data is a clue, not a final verdict. Check the original source before taking action.','hint');
    const rows=Array.from(host.querySelectorAll('.checkrow'));const observed=rows.filter(x=>x.dataset.status==='observed').length;const limited=rows.length-observed;
    const summary=add(host,'div',undefined,'notice');summary.id='cs-scan-summary';add(summary,'h3','Results summary');add(summary,'p',observed+' observations returned · '+limited+' checks limited or unavailable.');add(summary,'p','“Observation returned” means public data was received, not that the domain is trustworthy. A limited check is not automatically a warning about the website.');
    add(host,'div','Limitations: these are public, passive observations only. No malware, phishing-list, file, vulnerability, port, exploit or full TLS certificate audit was performed. HTTPS homepage inspection and response headers may be blocked by browser cross-origin rules. Verify suspicious requests independently and never enter credentials on an untrusted site.','notice');
@@ -1263,10 +1282,10 @@ if(reportForm){
     '',
     'METHOD & LIMITATIONS',
     'Public DNS lookups and RDAP registration lookup were attempted. HTTPS homepage reachability and selected response headers were checked only where the browser allowed access.',
-    'This is not an antivirus scan, phishing reputation check, full TLS certificate audit, vulnerability assessment, port scan, penetration test or guarantee of safety.',
+    'This is not an antivirus scan, comprehensive phishing reputation service, full TLS certificate audit, vulnerability assessment, port scan, penetration test or guarantee of safety. One limited PhishStats community intelligence lookup was attempted; a missing match does not mean safe.',
     'Browser cross-origin restrictions may hide response headers or prevent homepage inspection. Missing records and failed requests are not proof of fraud.',
     '',
-    'Public sources: Cloudflare DNS over HTTPS (https://cloudflare-dns.com/dns-query), RDAP (https://rdap.org/).',
+    'Public sources: Cloudflare DNS over HTTPS (https://cloudflare-dns.com/dns-query), RDAP (https://rdap.org/), PhishStats community intelligence (https://phishstats.info/).',
     'Generated locally by CyberShield SA. Not a certification or forensic finding.'
    ].join('\n');
    download.disabled=false;
