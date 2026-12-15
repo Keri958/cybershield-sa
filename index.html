@@ -797,8 +797,10 @@ if(reportForm){
  async function dns(domain,type){
   const u='https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+type;
   const r=await fetch(u,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(12000)});
-  if(!r.ok)throw new Error('DNS lookup unavailable');
-  const j=await r.json();return (j.Answer||[]).map(x=>x.data).filter(Boolean).slice(0,12);
+  if(!r.ok)throw new Error('DNS provider returned HTTP '+r.status);
+  const j=await r.json();
+  if(!Number.isInteger(j.Status))throw new Error('DNS provider returned an unexpected response.');
+  return {values:(j.Answer||[]).map(x=>x.data).filter(Boolean).slice(0,12),status:j.Status};
  }
  async function investigate(){
   button.disabled=true;button.textContent='Investigating…';host.replaceChildren();host.className='result show';
@@ -808,10 +810,17 @@ if(reportForm){
    host.append(el('h3','','Investigation: '+domain));
    host.append(el('p','hint','Retrieving public DNS, registration and network records…'));
    const types=['A','AAAA','MX','NS','CNAME'];
-   const results=await Promise.all(types.map(async type=>({type,values:await dns(domain,type).catch(()=>[])})));
+   const results=await Promise.all(types.map(async type=>{
+    try{return {type,...await dns(domain,type)};}
+    catch(error){return {type,error:error.message||'Lookup failed'};}
+   }));
    host.replaceChildren(el('h3','','Investigation results: '+domain));
-   const ips=results.filter(x=>x.type==='A'||x.type==='AAAA').flatMap(x=>x.values);
-   section('DNS records',results.map(x=>x.type+': '+(x.values.length?x.values.join(' · '):'No records returned')));
+   const ips=results.filter(x=>(x.type==='A'||x.type==='AAAA')&&!x.error).flatMap(x=>x.values);
+   section('DNS records',results.map(x=>{
+    if(x.error)return x.type+': Lookup failed — '+x.error;
+    if(x.values.length)return x.type+': '+x.values.join(' · ');
+    return x.type+': No answer returned (DNS response status '+x.status+'). This is not a fraud finding.';
+   }));
    try{
     const rr=await fetch('https://rdap.org/domain/'+encodeURIComponent(domain),{headers:{accept:'application/rdap+json, application/json'},signal:AbortSignal.timeout(12000)});
     if(rr.ok){
@@ -858,9 +867,10 @@ if(reportForm){
  async function lookup(domain,type){
   const url='https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+type;
   const res=await fetch(url,{headers:{accept:'application/dns-json'},signal:AbortSignal.timeout(12000)});
-  if(!res.ok)throw new Error('DNS provider unavailable');
+  if(!res.ok)throw new Error('DNS provider returned HTTP '+res.status);
   const data=await res.json();
-  return [...new Set((data.Answer||[]).map(a=>(a.data||'').trim()).filter(Boolean))].sort();
+  if(!Number.isInteger(data.Status))throw new Error('DNS provider returned an unexpected response.');
+  return {values:[...new Set((data.Answer||[]).map(a=>(a.data||'').trim()).filter(Boolean))].sort(),status:data.Status};
  }
  function parseMx(records){
   return records.map(raw=>{
@@ -883,21 +893,51 @@ if(reportForm){
    const domains=[...new Set(input.value.split(/[\n,;]+/).map(domainOf).filter(Boolean))];
    if(domains.length<2||domains.length>5)throw new Error('Enter between 2 and 5 different domains.');
    const rows=await Promise.all(domains.map(async domain=>{
-    const records=await Promise.all(['A','NS','MX'].map(async type=>({type,values:await lookup(domain,type).catch(()=>[])})));
+    const records=await Promise.all(['A','NS','MX'].map(async type=>{
+     try{return {type,...await lookup(domain,type)};}
+     catch(error){return {type,error:error.message||'Lookup failed',values:[]};}
+    }));
     const mx=parseMx(records.find(x=>x.type==='MX').values);
-    return {domain,ips:records.find(x=>x.type==='A').values.map(v=>v.replace(/\.$/,'')),nameservers:records.find(x=>x.type==='NS').values.map(v=>v.replace(/\.$/,'')),mx,mxHosts:mx.filter(x=>x.host&&x.host!=='.'&&!x.nullMx).map(x=>x.host)};
+    return {
+     domain,
+     ips:records.find(x=>x.type==='A').values.map(v=>v.replace(/\.$/,'')),
+     nameservers:records.find(x=>x.type==='NS').values.map(v=>v.replace(/\.$/,'')),
+     mx,mxHosts:mx.filter(x=>x.host&&x.host!=='.'&&!x.nullMx).map(x=>x.host),
+     lookupErrors:records.filter(x=>x.error).map(x=>x.type+': '+x.error),
+     statuses:records.filter(x=>!x.error).map(x=>x.type+': DNS status '+x.status)
+    };
    }));
    host.append(node('h3','','Infrastructure comparison'));
    const scroller=document.createElement('div');scroller.style.overflowX='auto';
    const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse';
    const head=document.createElement('tr');
    ['Domain','A records (IPv4)','Nameservers','Mail servers (MX)'].forEach(v=>{const th=node('th','',v);th.style.cssText='text-align:left;padding:9px;border-bottom:1px solid var(--line)';head.append(th);});table.append(head);
-   rows.forEach(row=>{const tr=document.createElement('tr');[row.domain,row.ips.join(' · ')||'None returned',row.nameservers.join(' · ')||'None returned',row.mx.length?row.mx.map(x=>x.nullMx?'Null MX (priority 0; no email accepted)':(x.priority===null?'':x.priority+' ')+x.host).join(' · '):'None returned'].forEach(v=>{const td=node('td','',v);td.style.cssText='padding:9px;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px';tr.append(td);});table.append(tr);});
+   rows.forEach(row=>{
+    const tr=document.createElement('tr');
+    const display=(type,values)=>{
+     const recordError=row.lookupErrors.find(x=>x.startsWith(type+':'));
+     if(recordError)return 'Lookup failed — '+recordError.slice(type.length+1).trim();
+     return values.length?values.join(' · '):'No DNS answer (see status below)';
+    };
+    [row.domain,display('A',row.ips),display('NS',row.nameservers),row.lookupErrors.some(x=>x.startsWith('MX:'))?display('MX',[]):(row.mx.length?row.mx.map(x=>x.nullMx?'Null MX (priority 0; no email accepted)':(x.priority===null?'':x.priority+' ')+x.host).join(' · '):'No MX answer (see status below)')].forEach(v=>{
+     const td=node('td','',v);td.style.cssText='padding:9px;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px';tr.append(td);
+    });
+    table.append(tr);
+   });
    scroller.append(table);host.append(scroller);
    const overlaps=[['Shared IP addresses',commonValues(rows,'ips')],['Shared nameservers',commonValues(rows,'nameservers')],['Shared mail-server hostnames',commonValues(rows,'mxHosts')]];
    const wrap=node('div');wrap.append(node('h3','','Potential infrastructure overlaps'));let count=0;
    overlaps.forEach(([label,items])=>{wrap.append(node('h4','',label));if(!items.length){wrap.append(node('p','hint','No shared records found.'));return;}items.forEach(item=>{count++;wrap.append(node('p','',item.value+' — found on: '+item.domains.join(', ')));});});
    host.append(wrap);
+   const lookupNotes=rows.flatMap(row=>row.lookupErrors.map(error=>row.domain+' — '+error));
+   const statusBox=node('div','hint');
+   statusBox.textContent=rows.map(row=>row.domain+': '+row.statuses.join(', ')).join(' | ');
+   host.append(statusBox);
+   if(lookupNotes.length){
+    const warning=node('div','notice');
+    warning.textContent='Some DNS lookups failed and are excluded from overlap conclusions: '+lookupNotes.join('; ')+'. Retry later before interpreting missing records.';
+    host.append(warning);
+   }
    const nullMx=rows.filter(row=>row.mx.some(x=>x.nullMx)).map(row=>row.domain);
    const note=node('div','notice');note.textContent=(count?'Shared public infrastructure was found. It may reflect a common hosting, DNS or email provider, or a service used by unrelated sites.':'No shared A, NS or MX hostnames were found in these lookups. This does not rule out other relationships.')+(nullMx.length?' Null MX was detected for: '+nullMx.join(', ')+'. A Null MX (priority 0, exchange .) means that domain explicitly does not accept email; it is not a shared mail server.':'')+' These are technical clues only. Do not label a domain malicious or attribute it to a person based on shared infrastructure. Check independent evidence before drawing conclusions.';host.append(note);
   }catch(error){host.replaceChildren(node('h3','','Could not compare domains'),node('p','',error.message||'Please try again later.'));}
