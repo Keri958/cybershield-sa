@@ -38,7 +38,7 @@ body[data-cs-page="tools"] #checker,body[data-cs-page="tools"] #investigator,bod
 body[data-cs-page="learn"] #learning-centre,body[data-cs-page="learn"] #protect,body[data-cs-page="learn"] #isiZulu{display:block}
 body[data-cs-page="protection"] #protection-centre{display:block}
 body[data-cs-page="alerts"] #alerts,body[data-cs-page="alerts"] #threat-advisories{display:block}
-body[data-cs-page="business"] #business,body[data-cs-page="business"] #business-check{display:block}
+body[data-cs-page="business"] #business,body[data-cs-page="business"] #business-check,body[data-cs-page="business"] #business-data-protection{display:block}
 body[data-cs-page="report"] #report{display:block}
 body[data-cs-page="trust"] #trust-centre{display:block}
 body[data-cs-page]:not([data-cs-page="home"]) .hero{display:none}
@@ -404,6 +404,60 @@ body[data-cs-page] main.wrap{min-height:70vh}
 <button class="btn primary" id="report-submit" type="submit">Submit private report</button>
 <div class="report-status" id="report-status" role="status" aria-live="polite"></div>
 </form><p class="hint" style="margin-top:14px">Please do not upload screenshots or paste full messages containing private details. Reports are stored privately with a pending-review status. One report per anonymous session is accepted every 10 minutes.</p></div></section>
+<section class="section" id="business-data-protection">
+ <div class="eyebrow">Business data protection · Practical self-assessment</div>
+ <h2>Protect customer, employee &amp; company information</h2>
+ <p class="sub">A practical starting point for small South African organisations. Review what information you hold, who can access it, how it is protected and what your team should do if it is exposed.</p>
+ <div class="notice"><strong>Important:</strong> Do not enter or upload real customer records, employee details, identity numbers, bank details, passwords or confidential documents into this checklist. Your answers remain in this browser page and are not sent to CyberShield SA.</div>
+
+ <div class="grid" style="margin-top:16px">
+  <article class="card"><div class="ico">🗂️</div><h3>1. Know what you hold</h3><ul><li>List the categories of personal information your organisation collects, such as contact details, employment records or customer orders.</li><li>Record why each category is needed and who is responsible for it.</li><li>Collect only information that is genuinely needed for a clear purpose.</li><li>Set a retention period and securely dispose of information when it is no longer needed, subject to applicable legal duties.</li></ul></article>
+  <article class="card"><div class="ico">🔑</div><h3>2. Control access</h3><ul><li>Give each worker an individual account; avoid shared logins.</li><li>Limit access to information required for each person's role.</li><li>Enable multi-factor authentication on email, cloud storage and financial accounts.</li><li>Remove access promptly when someone leaves or changes roles.</li></ul></article>
+  <article class="card"><div class="ico">🛡️</div><h3>3. Secure devices &amp; records</h3><ul><li>Keep phones, computers, routers and software updated.</li><li>Use screen locks and encryption where available.</li><li>Back up important information and test restoration.</li><li>Use trusted file-sharing methods; avoid sending sensitive records to personal accounts or public groups.</li></ul></article>
+  <article class="card"><div class="ico">💳</div><h3>4. Prevent payment fraud</h3><ul><li>Verify supplier bank-detail changes using a known, separate phone number.</li><li>Require a second person to approve unusual or high-value payments where practical.</li><li>Never act only on an email or message requesting an urgent transfer.</li><li>Train staff to identify invoice interception and executive impersonation.</li></ul></article>
+  <article class="card"><div class="ico">📋</div><h3>5. Set clear staff rules</h3><ul><li>Explain what information staff may collect, view and share.</li><li>Prohibit sharing passwords, OTPs and access codes.</li><li>Provide a simple way to report lost devices, suspicious emails and accidental disclosures.</li><li>Train staff when systems or processes change.</li></ul></article>
+  <article class="card"><div class="ico">🚨</div><h3>6. Prepare for a data incident</h3><ul><li>Name an internal incident lead and backup contact.</li><li>Keep official bank, IT provider, insurer and legal contact details accessible offline.</li><li>Know how to disable compromised accounts and revoke sessions.</li><li>Preserve relevant logs and evidence without circulating exposed personal information.</li></ul></article>
+ </div>
+
+ <div class="card" style="margin-top:16px">
+  <h3>Business data-protection checkup</h3>
+  <p class="hint">Tick the controls your organisation has in place. The score is a simple progress indicator, not a POPIA compliance assessment or security audit.</p>
+  <div class="checklist" id="business-data-checklist">
+   <label class="checkrow"><input type="checkbox"><span><strong>We know what personal information we collect and why.</strong><br><span class="hint">Information categories and purposes are documented.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>We collect only information we need.</strong><br><span class="hint">Unnecessary collection is avoided.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Access is limited and reviewed.</strong><br><span class="hint">Individual accounts and role-based access are used.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Important accounts use multi-factor authentication.</strong><br><span class="hint">Especially email, storage and financial services.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Devices and software are kept updated.</strong><br><span class="hint">Security updates are installed promptly.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Backups are protected and tested.</strong><br><span class="hint">A restore test has been completed.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Supplier bank-detail changes are independently verified.</strong><br><span class="hint">A second trusted channel is used before payment changes.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Staff know how to report a suspected data incident.</strong><br><span class="hint">A named contact and escalation route exist.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>We have a retention and secure disposal process.</strong><br><span class="hint">Records are not kept indefinitely without a reason.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>We review service providers and information sharing.</strong><br><span class="hint">Third-party access and contracts are periodically checked.</span></span></label>
+  </div>
+  <div class="progress" aria-label="Business data protection checklist progress"><span id="business-data-progress"></span></div>
+  <strong id="business-data-score" aria-live="polite">0 of 10 controls checked</strong>
+  <p class="hint">This checklist does not determine whether your organisation complies with POPIA. Consider qualified legal and information-security advice for your actual processing activities.</p>
+ </div>
+
+ <div class="checker" style="margin-top:16px">
+  <h3 style="margin-top:0">What to do if company information is exposed</h3>
+  <ol style="padding-left:22px;color:var(--muted)">
+   <li><strong>Contain the incident:</strong> secure affected accounts, revoke active sessions, disable compromised access and isolate affected devices where appropriate.</li>
+   <li><strong>Protect people:</strong> contact your bank immediately if payment or banking information may be involved. Warn affected people through a trusted channel if there is an immediate risk of fraud.</li>
+   <li><strong>Preserve evidence:</strong> record the discovery time, systems affected, actions taken and relevant logs. Do not alter or publicly circulate evidence unnecessarily.</li>
+   <li><strong>Assess the exposure:</strong> identify what information may have been accessed, whose information it concerns, and whether the incident is continuing.</li>
+   <li><strong>Escalate appropriately:</strong> involve your responsible information officer, IT/security provider, legal adviser and insurer as relevant.</li>
+   <li><strong>Check notification duties:</strong> under POPIA, a responsible party must notify the Information Regulator and affected data subjects as soon as reasonably possible when there are reasonable grounds to believe personal information has been accessed or acquired by an unauthorised person, subject to the Act. Get advice on the specific circumstances and required notices.</li>
+   <li><strong>Learn and recover:</strong> reset credentials, fix the weakness, monitor for misuse and document improvements.</li>
+  </ol>
+  <p><a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">Information Regulator — official resources ↗</a></p>
+  <p class="hint">This is general awareness guidance, not legal advice or an incident-response service. Notification decisions and timelines depend on the facts and applicable law.</p>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h3>Suggested monthly review</h3>
+  <ul><li>Review who has access to customer and employee records.</li><li>Check that former staff and unused accounts have been removed.</li><li>Confirm backups can be restored.</li><li>Review unusual payments and supplier bank-detail changes.</li><li>Run a short staff phishing and incident-reporting refresher.</li></ul>
+ </div>
+</section>
 <section class="section" id="business-check"><div class="eyebrow">Free self-assessment</div><h2>Check your business basics</h2><p class="sub">Tick each control your business already has. Your answers stay in this browser page and are not submitted.</p><div class="card"><div id="business-checklist" class="checklist">
 <label class="checkrow"><input type="checkbox"><span><strong>Business email protected</strong><br><span class="hint">Unique password and two-factor authentication are enabled.</span></span></label>
 <label class="checkrow"><input type="checkbox"><span><strong>Staff access reviewed</strong><br><span class="hint">Each person has only the access needed for their role.</span></span></label>
@@ -896,6 +950,16 @@ if(reportForm){
 })();
 </script>
 
+<script>
+(()=>{
+ const boxes=[...document.querySelectorAll('#business-data-checklist input[type="checkbox"]')];
+ const progress=document.getElementById('business-data-progress');
+ const score=document.getElementById('business-data-score');
+ if(!boxes.length||!progress||!score)return;
+ const update=()=>{const done=boxes.filter(x=>x.checked).length;progress.style.width=(done/boxes.length*100)+'%';score.textContent=done+' of '+boxes.length+' controls checked';};
+ boxes.forEach(box=>box.addEventListener('change',update));
+})();
+</script>
 <script data-cs-page-router>
 (()=>{
  const params=new URLSearchParams(location.search);
