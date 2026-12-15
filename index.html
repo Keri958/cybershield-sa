@@ -34,7 +34,7 @@
 <style data-cs-page-router>
 body[data-cs-page] .section{display:none}
 body[data-cs-page="home"] .section[data-home-only]{display:block}
-body[data-cs-page="tools"] #checker,body[data-cs-page="tools"] #investigator,body[data-cs-page="tools"] #network-intel,body[data-cs-page="tools"] #evidence-report,body[data-cs-page="tools"] #kev-catalogue{display:block}
+body[data-cs-page="tools"] #checker,body[data-cs-page="tools"] #scanner,body[data-cs-page="tools"] #investigator,body[data-cs-page="tools"] #network-intel,body[data-cs-page="tools"] #evidence-report,body[data-cs-page="tools"] #kev-catalogue{display:block}
 body[data-cs-page="learn"] #learning-centre,body[data-cs-page="learn"] #protect,body[data-cs-page="learn"] #isiZulu{display:block}
 body[data-cs-page="protection"] #protection-centre{display:block}
 body[data-cs-page="alerts"] #alerts,body[data-cs-page="alerts"] #threat-advisories{display:block}
@@ -346,6 +346,27 @@ body[data-cs-page] main.wrap{min-height:70vh}
   <p><a href="https://www.sars.gov.za/alert/scams/" target="_blank" rel="noopener noreferrer">SARS scam alerts ↗</a></p>
  </div>
  <div class="notice"><strong>Editorial and freshness note:</strong> This is a manually curated selection, not a live threat feed. A notice may no longer describe an active threat. CyberShield SA is independent and is not endorsed by these institutions. We summarise public notices and link to their original publishers; we do not independently investigate or verify each incident. Always check the source publication date and current guidance.</div>
+</section>
+
+
+<section class="section" id="scanner">
+ <div class="eyebrow">Website safety scanner · Passive checks</div>
+ <h2>Website & domain safety scan</h2>
+ <p class="sub">Run a lightweight public-information check on a website domain. CyberShield SA does not download files, execute code, probe ports or attempt to exploit a website.</p>
+ <div class="checker">
+  <label for="cs-scan-domain"><strong>Website address or domain</strong></label>
+  <input id="cs-scan-domain" class="investigator-input" type="text" placeholder="example.co.za" autocomplete="url" spellcheck="false">
+  <p class="hint">Enter a domain you own or are authorised to assess, or a public domain for basic passive checks. Do not enter passwords, private URLs or account links.</p>
+  <div class="actions"><button class="btn primary" id="cs-scan-run" type="button">Run passive safety scan</button><button class="btn secondary" id="cs-scan-clear" type="button">Clear</button></div>
+  <div class="result" id="cs-scan-results" aria-live="polite"></div>
+ </div>
+ <div class="grid" style="margin-top:16px">
+  <article class="card"><div class="ico">🌐</div><h3>DNS & domain records</h3><p>Checks public DNS answers and domain registration data where available.</p></article>
+  <article class="card"><div class="ico">🔒</div><h3>HTTPS reachability</h3><p>Attempts to reach the HTTPS homepage. A connection result is not a complete TLS or security audit.</p></article>
+  <article class="card"><div class="ico">🧭</div><h3>Evidence, not a verdict</h3><p>Shows observations and limitations. It never labels a website “safe” or “a scam” from these checks alone.</p></article>
+ </div>
+ <div class="notice"><strong>Virus scanning:</strong> This page does not currently scan uploaded files or detect malware. Do not upload confidential files to unknown scanners. We will only add file scanning when a reputable provider and its privacy, retention and data-sharing terms can be clearly disclosed.</div>
+ <p class="hint">This is a passive, first-look check. No scan can guarantee that a website is harmless. A website may be compromised after a scan, and shared hosting or missing public records are not proof of fraud.</p>
 </section>
 
 <section class="section" id="investigator">
@@ -1096,7 +1117,78 @@ if(reportForm){
   if(!reportWindow){alert('Your browser blocked the report window. Allow pop-ups for this site and try again.');return;}
   const doc=reportWindow.document;
   doc.open();
-  doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Business Cybersecurity Assessment</title><style>body{font:16px/1.5 Arial,sans-serif;color:#172033;max-width:850px;margin:32px auto;padding:0 20px}h1{font-size:26px}h2{font-size:19px;margin-top:28px}.meta{color:#526174}.score{font-size:22px;font-weight:bold;margin:18px 0;padding:14px;background:#eef4fa;border-radius:8px}li{margin:10px 0}.status{font-weight:bold}.done{color:#176b43}.gap{color:#9a4b0b}.note{border-top:1px solid #ccd5df;margin-top:30px;padding-top:14px;color:#526174;font-size:13px}.print{padding:11px 16px;border:0;border-radius:7px;background:#123b5b;color:white;font-weight:bold;margin:8px 0 22px}@media print{.print{display:none}body{margin:0 auto;padding:0 10px}}</style></head><body><button class="print" onclick="window.print()">Print / Save as PDF</button><h1>Business Cybersecurity Assessment Report</h1><p class="meta">CyberShield SA · Prepared on '+new Date().toLocaleDateString()+'</p><p>This report summarises the answers selected in the local business data-protection checklist. It does not contain a company name or personal information.</p><div class="score">'+completed+' of '+rows.length+' controls marked as in place ('+Math.round(completed/rows.length*100)+'%)</div><h2>Assessment results</h2><ul id="results"></ul><h2>Recommended next steps</h2><ol><li>Prioritise controls marked “Needs attention”.</li><li>Assign an internal owner and target date for each improvement.</li><li>Review progress monthly and repeat this assessment.</li><li>Seek qualified legal or cybersecurity advice where needed.</li></ol><p class="note">Important: This is an educational self-assessment, not a security audit, penetration test, legal opinion or POPIA compliance certification. The score is based only on the boxes selected by the user and does not independently verify any control. Keep this report secure if you share it internally.</p></body></html>');
+  doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Business Cybersecurity Assessment</title><style>body{font:16px/1.5 Arial,sans-serif;color:#172033;max-width:850px;margin:32px auto;padding:0 20px}h1{font-size:26px}h2{font-size:19px;margin-top:28px}.meta{color:#526174}.score{font-size:22px;font-weight:bold;margin:18px 0;padding:14px;background:#eef4fa;border-radius:8px}li{margin:10px 0}.status{font-weight:bold}.done{color:#176b43}.gap{color:#9a4b0b}.note{border-top:1px solid #ccd5df;margin-top:30px;padding-top:14px;color:#526174;font-size:13px}.print{padding:11px 16px;border:0;border-radius:7px;background:#123b5b;color:white;font-weight:bold;margin:8px 0 22px}@media print{.print{display:none}body{margin:0 auto;padding:0 10px}}</style></head><body><button class="print" onclick="window.print()">Print / Save as PDF</button><h1>Business Cybersecurity Assessment Report</h1><p class="meta">CyberShield SA · Prepared on '+new Date().toLocaleDateString()+'</p><p>This report summarises the answers selected in the local business data-protection checklist. It does not contain a company name or personal information.</p><div class="score">'+completed+' of '+rows.length+' controls marked as in place ('+Math.round(completed/rows.length*100)+'%)</div><h2>Assessment results</h2><ul id="results"></ul><h2>Recommended next steps</h2><ol><li>Prioritise controls marked “Needs attention”.</li><li>Assign an internal owner and target date for each improvement.</li><li>Review progress monthly and repeat this assessment.</li><li>Seek qualified legal or cybersecurity advice where needed.</li></ol><p class="note">Important: This is an educational self-assessment, not a security audit, penetration test, legal opinion or POPIA compliance certification. The score is based only on the boxes selected by the user and does not independently verify any control. Keep this report secure if you share it internally.</p>
+<script>
+(()=>{
+ const field=document.getElementById('cs-scan-domain');
+ const button=document.getElementById('cs-scan-run');
+ const clear=document.getElementById('cs-scan-clear');
+ const host=document.getElementById('cs-scan-results');
+ if(!field||!button||!clear||!host)return;
+ const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
+ const row=(title,detail)=>{const d=add(host,'div',undefined,'checkrow');const c=add(d,'div');add(c,'strong',title);add(c,'p',detail,'hint');};
+ function parseDomain(raw){
+  let v=raw.trim();
+  if(!v)throw new Error('Enter a website domain.');
+  if(v.includes('@')||v.includes('\n')||v.includes('\r'))throw new Error('Enter a domain only, not an email address or message.');
+  if(!/^https?:\/\//i.test(v))v='https://'+v;
+  const u=new URL(v);
+  if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw new Error('Only a public HTTP or HTTPS website address is accepted.');
+  const h=u.hostname.toLowerCase().replace(/\.$/,'');
+  if(h==='localhost'||h.endsWith('.localhost')||h.endsWith('.local')||!h.includes('.')||/^\d{1,3}(\.\d{1,3}){3}$/.test(h))throw new Error('Enter a public domain name, not a local address or raw IP.');
+  if(!/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(h))throw new Error('That domain format does not look valid. Check the spelling and try again.');
+  return {host:h,https:'https://'+h+'/'};
+ }
+ async function getJson(url){
+  const r=await fetch(url,{headers:{accept:'application/dns-json, application/json'},signal:AbortSignal.timeout(12000),cache:'no-store'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
+ }
+ async function scan(){
+  host.replaceChildren();host.className='result show';button.disabled=true;button.textContent='Checking public records…';
+  try{
+   const target=parseDomain(field.value);
+   add(host,'h3','Scan observations');
+   add(host,'p','Domain: '+target.host,'hint');
+   add(host,'p','Started: '+new Date().toLocaleString(),'hint');
+   const dnsTypes=[['A','A'],['AAAA','AAAA'],['MX','MX'],['NS','NS']];
+   const dns=await Promise.all(dnsTypes.map(async ([label,type])=>{
+    try{const data=await getJson('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(target.host)+'&type='+type);return {label,data};}
+    catch(e){return {label,error:e.message};}
+   }));
+   dns.forEach(item=>{
+    if(item.error){row('DNS '+item.label,'Could not retrieve this record: '+item.error);return;}
+    const answers=(item.data.Answer||[]).map(a=>a.data);
+    row('DNS '+item.label,answers.length?answers.slice(0,5).join(', '):'No answer returned by this public DNS resolver. This alone is not evidence of fraud.');
+   });
+   try{
+    const response=await getJson('https://rdap.org/domain/'+encodeURIComponent(target.host));
+    const events=Array.isArray(response.events)?response.events:[];
+    const registration=events.find(e=>e.eventAction==='registration');
+    const expiry=events.find(e=>e.eventAction==='expiration');
+    row('Domain registration',registration?'Registration date: '+registration.eventDate:'Registration date not supplied in this public RDAP response.');
+    if(expiry)row('Domain expiry','Expiry date: '+expiry.eventDate);
+    const registrar=response.entities?.find(e=>(e.roles||[]).includes('registrar'));
+    if(registrar)row('Registrar','Public RDAP data lists a registrar entity. Check the registrar’s official site for authoritative details.');
+   }catch(e){row('Domain registration','RDAP information was unavailable. This is not a negative safety finding.');}
+   try{
+    const response=await fetch(target.https,{method:'GET',mode:'cors',redirect:'follow',signal:AbortSignal.timeout(12000),cache:'no-store'});
+    row('HTTPS homepage','A browser request reached the HTTPS address (HTTP '+response.status+'). This does not assess page content, certificates in depth, malware or security configuration.');
+    const headers=['strict-transport-security','content-security-policy','x-content-type-options','referrer-policy'];
+    headers.forEach(h=>{const v=response.headers.get(h);row('Response header: '+h,v?'Present':'Not visible to this browser request. Cross-origin restrictions may hide headers.');});
+   }catch(e){row('HTTPS homepage','The browser could not read a response. Cross-origin restrictions, network issues or site settings may cause this; it does not prove the site is malicious or offline.');}
+   add(host,'div','Limitations: these are public, passive observations only. No malware, phishing-list, file, vulnerability, port or exploit scan was performed. Verify suspicious requests independently and never enter credentials on an untrusted site.','notice');
+   add(host,'p','Completed: '+new Date().toLocaleString(),'hint');
+  }catch(e){add(host,'h3','Scan could not start');add(host,'p',e.message||'Check the domain and try again.');}
+  finally{button.disabled=false;button.textContent='Run passive safety scan';}
+ }
+ button.addEventListener('click',scan);
+ field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scan();}});
+ clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';});
+})();
+</script>
+
+</body></html>');
   const results=doc.getElementById('results');
   rows.forEach(row=>{
    const li=doc.createElement('li');
