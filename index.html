@@ -1181,6 +1181,10 @@ if(reportForm){
  if(!field||!button||!clear||!download||!host)return;
  const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
  const row=(title,detail)=>{const d=add(host,'div',undefined,'checkrow');const c=add(d,'div');add(c,'strong',title);add(c,'p',detail,'hint');};
+ const timedFetch=(url,options={},ms=9000)=>Promise.race([
+  fetch(url,options),
+  new Promise((_,reject)=>setTimeout(()=>reject(new Error('Request timed out after '+Math.round(ms/1000)+' seconds')),ms))
+ ]);
  function parseDomain(raw){
   let v=raw.trim();
   if(!v)throw new Error('Enter a website domain.');
@@ -1194,27 +1198,30 @@ if(reportForm){
   return {host:h,https:'https://'+h+'/'};
  }
  async function getJson(url){
-  const r=await fetch(url,{headers:{accept:'application/dns-json, application/json'},signal:AbortSignal.timeout(12000),cache:'no-store'});
+  const r=await timedFetch(url,{headers:{accept:'application/dns-json, application/json'},cache:'no-store'},9000);
   if(!r.ok)throw new Error('HTTP '+r.status);
   return r.json();
  }
  async function scan(){
   host.replaceChildren();host.className='result show';latestReport='';download.disabled=true;button.disabled=true;button.textContent='Checking public records…';
+  add(host,'h3','Scan started');
+  add(host,'p','Validating the domain and contacting public information sources. Results will appear below as each check finishes.','hint');
   try{
    const target=parseDomain(field.value);
-   add(host,'h3','Scan observations');
    add(host,'p','Domain: '+target.host,'hint');
    add(host,'p','Started: '+new Date().toLocaleString(),'hint');
-   const dnsTypes=[['A','A'],['AAAA','AAAA'],['MX','MX'],['NS','NS']];
-   const dns=await Promise.all(dnsTypes.map(async ([label,type])=>{
-    try{const data=await getJson('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(target.host)+'&type='+type);return {label,data};}
-    catch(e){return {label,error:e.message};}
+   add(host,'div','Checking public DNS records…','hint');
+   const dnsTypes=['A','AAAA','MX','NS'];
+   const dns=await Promise.all(dnsTypes.map(async type=>{
+    try{const data=await getJson('https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(target.host)+'&type='+type);return {type,data};}
+    catch(e){return {type,error:e.message};}
    }));
    dns.forEach(item=>{
-    if(item.error){row('DNS '+item.label,'Could not retrieve this record: '+item.error);return;}
+    if(item.error){row('DNS '+item.type,'Lookup failed: '+item.error);return;}
     const answers=(item.data.Answer||[]).map(a=>a.data);
-    row('DNS '+item.label,answers.length?answers.slice(0,5).join(', '):'No answer returned by this public DNS resolver. This alone is not evidence of fraud.');
+    row('DNS '+item.type,answers.length?answers.slice(0,5).join(', '):'No answer returned by this public DNS resolver. This alone is not evidence of fraud.');
    });
+   add(host,'p','Checking public domain registration data…','hint');
    try{
     const response=await getJson('https://rdap.org/domain/'+encodeURIComponent(target.host));
     const events=Array.isArray(response.events)?response.events:[];
@@ -1224,13 +1231,13 @@ if(reportForm){
     if(expiry)row('Domain expiry','Expiry date: '+expiry.eventDate);
     const registrar=response.entities?.find(e=>(e.roles||[]).includes('registrar'));
     if(registrar)row('Registrar','Public RDAP data lists a registrar entity. Check the registrar’s official site for authoritative details.');
-   }catch(e){row('Domain registration','RDAP information was unavailable. This is not a negative safety finding.');}
+   }catch(e){row('Domain registration','Lookup unavailable: '+e.message+'. This is not a negative safety finding.');}
+   add(host,'p','Trying to read the HTTPS homepage (some websites block browser access)…','hint');
    try{
-    const response=await fetch(target.https,{method:'GET',mode:'cors',redirect:'follow',signal:AbortSignal.timeout(12000),cache:'no-store'});
+    const response=await timedFetch(target.https,{method:'GET',mode:'cors',redirect:'follow',cache:'no-store'},7000);
     row('HTTPS homepage','A browser request reached the HTTPS address (HTTP '+response.status+'). This does not assess page content, certificates in depth, malware or security configuration.');
-    const headers=['strict-transport-security','content-security-policy','x-content-type-options','referrer-policy'];
-    headers.forEach(h=>{const v=response.headers.get(h);row('Response header: '+h,v?'Present':'Not visible to this browser request. Cross-origin restrictions may hide headers.');});
-   }catch(e){row('HTTPS homepage','The browser could not read a response. Cross-origin restrictions, network issues or site settings may cause this; it does not prove the site is malicious or offline.');}
+    ['strict-transport-security','content-security-policy','x-content-type-options','referrer-policy'].forEach(h=>row('Response header: '+h,response.headers.get(h)?'Present':'Not visible to this browser request. Cross-origin restrictions may hide headers.'));
+   }catch(e){row('HTTPS homepage','Browser could not read a response: '+e.message+'. Cross-origin restrictions, network issues or site settings may cause this; it does not prove the site is malicious or offline.');}
    add(host,'div','Limitations: these are public, passive observations only. No malware, phishing-list, file, vulnerability, port or exploit scan was performed. Verify suspicious requests independently and never enter credentials on an untrusted site.','notice');
    const completedAt=new Date().toISOString();
    add(host,'p','Completed: '+new Date(completedAt).toLocaleString(),'hint');
@@ -1249,10 +1256,13 @@ if(reportForm){
     '',
     'Public sources: Cloudflare DNS over HTTPS (https://cloudflare-dns.com/dns-query), RDAP (https://rdap.org/).',
     'Generated locally by CyberShield SA. Not a certification or forensic finding.'
-   ].join('\\n');
+   ].join('\n');
    download.disabled=false;
-  }catch(e){add(host,'h3','Scan could not start');add(host,'p',e.message||'Check the domain and try again.');latestReport='';download.disabled=true;}
-  finally{button.disabled=false;button.textContent='Run passive safety scan';}
+  }catch(e){
+   add(host,'h3','Scan could not start');
+   add(host,'p',e.message||'Check the domain and try again.');
+   latestReport='';download.disabled=true;
+  }finally{button.disabled=false;button.textContent='Run passive safety scan';}
  }
  download.addEventListener('click',()=>{
   if(!latestReport)return;
@@ -1263,7 +1273,7 @@ if(reportForm){
  });
  button.addEventListener('click',scan);
  field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scan();}});
- clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';});
+ clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';latestReport='';download.disabled=true;button.disabled=false;button.textContent='Run passive safety scan';});
 })();
 </script>
 
