@@ -36,6 +36,7 @@ body[data-cs-page] .section{display:none}
 body[data-cs-page="home"] .section[data-home-only]{display:block}
 body[data-cs-page="tools"] #checker,body[data-cs-page="tools"] #investigator,body[data-cs-page="tools"] #network-intel,body[data-cs-page="tools"] #evidence-report,body[data-cs-page="tools"] #kev-catalogue{display:block}
 body[data-cs-page="learn"] #learning-centre,body[data-cs-page="learn"] #protect,body[data-cs-page="learn"] #isiZulu{display:block}
+body[data-cs-page="protection"] #protection-centre{display:block}
 body[data-cs-page="alerts"] #alerts,body[data-cs-page="alerts"] #threat-advisories{display:block}
 body[data-cs-page="business"] #business,body[data-cs-page="business"] #business-check{display:block}
 body[data-cs-page="report"] #report{display:block}
@@ -53,7 +54,7 @@ body[data-cs-page] main.wrap{min-height:70vh}
 <header class="wrap top">
  <a class="brand" href="/" style="color:inherit;text-decoration:none"><span class="shield">⬡</span><span>CYBERSHIELD <span style="color:var(--cyan)">SA</span></span></a>
  <nav class="nav" aria-label="Main navigation">
-  <a href="/">Home</a><a href="/?page=tools">Tools</a><a href="/?page=learn">Learn</a><a href="/?page=alerts">Alerts</a><a href="/?page=business">Business</a><a href="/?page=report">Report</a><a href="/?page=trust">Trust</a>
+  <a href="/">Home</a><a href="/?page=tools">Tools</a><a href="/?page=learn">Learn</a><a href="/?page=protection">Protection</a><a href="/?page=alerts">Alerts</a><a href="/?page=business">Business</a><a href="/?page=report">Report</a><a href="/?page=trust">Trust</a>
  </nav>
 </header>
 <main class="wrap">
@@ -64,6 +65,7 @@ body[data-cs-page] main.wrap{min-height:70vh}
  <div class="grid">
   <a class="card" href="/?page=tools" style="text-decoration:none"><div class="ico">⌕</div><h3>Check &amp; investigate</h3><p>Message checker, domain investigator, infrastructure comparison, evidence reports and vulnerability catalogue.</p></a>
   <a class="card" href="/?page=learn" style="text-decoration:none"><div class="ico">▤</div><h3>Learn &amp; protect</h3><p>Beginner lessons, practical safety guides and isiZulu guidance.</p></a>
+  <a class="card" href="/?page=protection" style="text-decoration:none"><div class="ico">🛡</div><h3>Identity, banking &amp; data protection</h3><p>Practical prevention and emergency steps for identity theft, bank fraud and information leaks.</p></a>
   <a class="card" href="/?page=alerts" style="text-decoration:none"><div class="ico">⚑</div><h3>Scam alerts &amp; advisories</h3><p>Community warnings and selected official South African notices.</p></a>
   <a class="card" href="/?page=business" style="text-decoration:none"><div class="ico">▦</div><h3>Business protection</h3><p>Small-business security checklist and practical protection guidance.</p></a>
   <a class="card" href="/?page=report" style="text-decoration:none"><div class="ico">✉</div><h3>Report a scam</h3><p>Send a suspicious incident for private review. Reports are not published automatically.</p></a>
@@ -283,6 +285,107 @@ body[data-cs-page] main.wrap{min-height:70vh}
   <p class="hint">Source: CISA Known Exploited Vulnerabilities catalogue, served from CISA's official GitHub repository. No account or API key is required. A catalogue match means CISA lists the vulnerability as exploited; it does not prove that a particular website or device is compromised.</p>
   <p class="hint"><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA catalogue information</a> · <a href="https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json" target="_blank" rel="noopener noreferrer">Open source JSON data</a></p>
  </div>
+</section>
+
+
+<section class="section" id="protection-centre">
+ <div class="eyebrow">Protection centre · Prevention &amp; recovery</div>
+ <h2>Identity, banking &amp; data protection</h2>
+ <p class="sub">Practical steps for South Africans to reduce identity misuse, respond to suspected bank fraud and limit harm when personal information is exposed. These guides do not replace your bank, SAPS, a legal adviser or a qualified incident-response provider.</p>
+
+ <div class="notice"><strong>Urgent money or account risk?</strong> Contact your bank immediately using its official app, the number printed on your bank card, or a number you independently obtain from its official website. Do not use a number or link supplied in a suspicious message. Ask the bank to secure affected cards, accounts and digital banking access. Act quickly; a payment reversal is not guaranteed.</div>
+
+ <div class="grid" style="margin-top:16px">
+  <article class="card">
+   <div class="ico">🪪</div><h3>Identity theft protection</h3>
+   <p>Reduce the chance that someone can use your identity details to impersonate you or apply for services in your name.</p>
+   <ul>
+    <li>Keep your ID document and number private. Share a copy only when necessary and with a verified organisation.</li>
+    <li>Where appropriate, mark a copy with the recipient, purpose and date without obscuring required details.</li>
+    <li>Never send an ID copy, selfie, proof of address or personal details to an unexpected WhatsApp number or email address.</li>
+    <li>Use unique passwords and multi-factor authentication on your primary email and financial accounts.</li>
+    <li>Watch for unexpected account-opening messages, credit enquiries, SIM changes or bills for services you did not request.</li>
+   </ul>
+   <h4>If your ID details may have been stolen</h4>
+   <ol>
+    <li>Write down what was exposed, when it happened and who may have received it. Keep relevant messages and reference numbers.</li>
+    <li>Contact the organisation where the information may have been used and ask it to flag suspected impersonation.</li>
+    <li>Contact the Southern African Fraud Prevention Service (SAFPS) to ask about its Protective Registration service and the steps that apply to your situation.</li>
+    <li>Check your credit information with recognised credit bureaux and dispute accounts or enquiries you do not recognise.</li>
+    <li>If you suspect a criminal offence, report it to SAPS and keep the case reference.</li>
+   </ol>
+   <p><a href="https://www.safps.org.za/" target="_blank" rel="noopener noreferrer">SAFPS — fraud prevention and Protective Registration ↗</a></p>
+  </article>
+
+  <article class="card">
+   <div class="ico">🏦</div><h3>Bank fraud protection</h3>
+   <p>Protect your banking access and know what to do if money, card details or digital banking credentials may be at risk.</p>
+   <ul>
+    <li>Never share your PIN, password, CVV, full card details or OTP — not even with someone claiming to be bank staff.</li>
+    <li>Do not approve an app prompt or payment you did not initiate.</li>
+    <li>Turn on transaction notifications and review statements regularly.</li>
+    <li>Use a unique banking password and secure the email and mobile number linked to your bank.</li>
+    <li>Be cautious of remote-access apps, screen-sharing requests and callers asking you to move money to a “safe account”.</li>
+   </ul>
+   <h4>If a transaction is suspicious or money has been taken</h4>
+   <ol>
+    <li>Call your bank immediately using its official app or a trusted number. Ask it to block affected cards or digital access and record a fraud case.</li>
+    <li>Ask the bank whether it can attempt to stop, recall or trace the payment. Do not assume recovery is possible.</li>
+    <li>Change exposed passwords from a trusted device, starting with email and banking. Sign out unknown sessions where the service allows it.</li>
+    <li>Save transaction references, dates, messages, phone numbers and case numbers. Do not delete the evidence.</li>
+    <li>Report suspected criminal activity to SAPS. Do not pay a stranger who promises to recover the money for an upfront fee.</li>
+   </ol>
+   <p><a href="https://www.sabric.co.za/" target="_blank" rel="noopener noreferrer">SABRIC — banking and financial crime awareness ↗</a></p>
+  </article>
+
+  <article class="card">
+   <div class="ico">🔐</div><h3>Information leak protection</h3>
+   <p>A data leak can expose contact details, identity information, passwords, financial records or business information. Respond according to what was exposed.</p>
+   <ul>
+    <li>Use different passwords for every important account. Protect your email first because it can reset other accounts.</li>
+    <li>Enable multi-factor authentication or passkeys where available.</li>
+    <li>Keep phones, computers, browsers and apps updated; use a screen lock.</li>
+    <li>Review account sessions, connected devices and app permissions. Remove access you do not recognise.</li>
+    <li>Share less personal information publicly and check privacy settings on social platforms.</li>
+   </ul>
+   <h4>If you receive a credible data-breach notice</h4>
+   <ol>
+    <li>Verify the notice independently. Do not click links or call numbers in an unexpected message.</li>
+    <li>Identify exactly what data was exposed. If a password was exposed or reused, change it on every account where it was used, starting with your email.</li>
+    <li>Enable multi-factor authentication, sign out unknown sessions and contact the relevant bank or service if financial details were involved.</li>
+    <li>Be alert for follow-up phishing that uses the leaked details to sound convincing.</li>
+    <li>Contact the organisation responsible for the information for guidance. For concerns about personal-information handling in South Africa, consult the Information Regulator.</li>
+   </ol>
+   <p><a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">Information Regulator of South Africa ↗</a></p>
+  </article>
+ </div>
+
+ <div class="card" style="margin-top:16px">
+  <h3>Personal security checkup</h3>
+  <p class="hint">Tick the steps you have completed. This checklist runs only in this page; it does not ask for or send your identity, banking or account information.</p>
+  <div class="checklist" id="personal-protection-checklist">
+   <label class="checkrow"><input type="checkbox"><span><strong>My email has a unique password</strong><br><span class="hint">My main email password is not reused on other accounts.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Multi-factor authentication is enabled</strong><br><span class="hint">I enabled an additional sign-in step on important accounts.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>I reviewed active sessions</strong><br><span class="hint">I removed devices or sessions I do not recognise.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>Bank transaction alerts are enabled</strong><br><span class="hint">I can notice transactions I did not make.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>I know how to contact my bank safely</strong><br><span class="hint">I can find its official app or trusted phone number without using a suspicious message.</span></span></label>
+   <label class="checkrow"><input type="checkbox"><span><strong>I limit sharing identity documents</strong><br><span class="hint">I verify the recipient and purpose before sharing a copy.</span></span></label>
+  </div>
+  <div class="progress" aria-label="Personal protection checklist progress"><span id="personal-protection-progress"></span></div>
+  <strong id="personal-protection-score" aria-live="polite">0 of 6 steps checked</strong>
+ </div>
+
+ <div class="card" style="margin-top:16px">
+  <h3>Useful South African reporting and support links</h3>
+  <ul>
+   <li><a href="https://www.safps.org.za/" target="_blank" rel="noopener noreferrer">Southern African Fraud Prevention Service (SAFPS)</a> — ask about Protective Registration and identity-fraud support.</li>
+   <li><a href="https://www.sabric.co.za/" target="_blank" rel="noopener noreferrer">South African Banking Risk Information Centre (SABRIC)</a> — banking fraud awareness.</li>
+   <li><a href="https://www.saps.gov.za/" target="_blank" rel="noopener noreferrer">South African Police Service (SAPS)</a> — report suspected criminal activity.</li>
+   <li><a href="https://inforegulator.org.za/" target="_blank" rel="noopener noreferrer">Information Regulator</a> — personal-information protection and complaints information.</li>
+  </ul>
+  <p class="hint">Use independently verified official contact details. These organisations have their own processes and eligibility requirements; CyberShield SA cannot file a report or protective-registration request on your behalf.</p>
+ </div>
+ <div class="notice"><strong>Privacy promise:</strong> This page contains educational guidance and a local checklist only. It does not request, transmit or store your ID number, identity documents, banking credentials, OTPs or checklist answers.</div>
 </section>
 
 <section class="section" id="isiZulu"><div class="eyebrow">Accessible safety guides</div><h2>Online safety / Ukuphepha ku-inthanethi</h2><p class="sub">Short practical reminders in English and isiZulu.</p><div class="grid">
@@ -781,14 +884,26 @@ if(reportForm){
 })();
 </script>
 
+
+<script>
+(()=>{
+ const boxes=[...document.querySelectorAll('#personal-protection-checklist input[type="checkbox"]')];
+ const progress=document.getElementById('personal-protection-progress');
+ const score=document.getElementById('personal-protection-score');
+ if(!boxes.length||!progress||!score)return;
+ const update=()=>{const done=boxes.filter(x=>x.checked).length;progress.style.width=(done/boxes.length*100)+'%';score.textContent=done+' of '+boxes.length+' steps checked';};
+ boxes.forEach(box=>box.addEventListener('change',update));
+})();
+</script>
+
 <script data-cs-page-router>
 (()=>{
  const params=new URLSearchParams(location.search);
  const page=params.get("page")||"home";
- const allowed=["home","tools","learn","alerts","business","report","trust"];
+ const allowed=["home","tools","learn","protection","alerts","business","report","trust"];
  const current=allowed.includes(page)?page:"home";
  document.body.dataset.csPage=current;
- const names={home:"Digital safety for South Africa",tools:"Safety tools & investigations",learn:"Learn & protect",alerts:"Scam alerts & official advisories",business:"Small business protection",report:"Report a scam",trust:"Trust & transparency"};
+ const names={home:"Digital safety for South Africa",tools:"Safety tools & investigations",learn:"Learn & protect",protection:"Identity, banking & data protection",alerts:"Scam alerts & official advisories",business:"Small business protection",report:"Report a scam",trust:"Trust & transparency"};
  if(current!=="home"){
   const intro=document.createElement("section");
   intro.className="wrap cs-page-intro";
