@@ -365,7 +365,19 @@ body[data-cs-page] main.wrap{min-height:70vh}
   <article class="card"><div class="ico">🔒</div><h3>HTTPS reachability</h3><p>Attempts to reach the HTTPS homepage. A connection result is not a complete TLS or security audit.</p></article>
   <article class="card"><div class="ico">🧭</div><h3>Evidence, not a verdict</h3><p>Shows observations and limitations. It never labels a website “safe” or “a scam” from these checks alone.</p></article>
  </div>
- <div class="notice"><strong>Virus scanning:</strong> This page does not currently scan uploaded files or detect malware. Do not upload confidential files to unknown scanners. We will only add file scanning when a reputable provider and its privacy, retention and data-sharing terms can be clearly disclosed.</div>
+
+ <div class="checker" style="margin-top:16px">
+  <div class="eyebrow">File safety helper · Local hashing</div>
+  <h2 style="margin-top:6px">Create a file fingerprint</h2>
+  <p class="hint">Choose a file to calculate its SHA-256 fingerprint in your browser. The file itself is not uploaded by this tool. You can search the fingerprint on VirusTotal to see whether a report already exists.</p>
+  <label for="cs-file-hash"><strong>Select a file</strong></label>
+  <input id="cs-file-hash" type="file" style="display:block;max-width:100%;margin:12px 0">
+  <div class="actions"><button class="btn primary" id="cs-hash-run" type="button">Calculate SHA-256</button><button class="btn secondary" id="cs-hash-clear" type="button">Clear</button></div>
+  <div class="result" id="cs-hash-result" aria-live="polite"></div>
+  <p class="hint">Only the calculated fingerprint is sent if you choose to open VirusTotal. Do not upload confidential, private or sensitive files to third-party scanners. A hash lookup is not a virus scan and may return no report for a new or uncommon file.</p>
+ </div>
+ <div class="notice"><strong>Virus scanning status:</strong> CyberShield SA does not yet perform antivirus scanning or upload files. VirusTotal's free public API is not permitted for integration into commercial products or services, so we will not use it as a hidden backend scanner. Its public API restrictions are documented at <a href="https://docs.virustotal.com/reference/public-vs-premium-api" target="_blank" rel="noopener noreferrer">VirusTotal API terms</a>. The hash helper only opens an optional external lookup.</div>
+
  <p class="hint">This is a passive, first-look check. No scan can guarantee that a website is harmless. A website may be compromised after a scan, and shared hosting or missing public records are not proof of fraud.</p>
 </section>
 
@@ -1185,6 +1197,37 @@ if(reportForm){
  button.addEventListener('click',scan);
  field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scan();}});
  clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';});
+})();
+</script>
+
+
+<script>
+(()=>{
+ const input=document.getElementById('cs-file-hash');
+ const run=document.getElementById('cs-hash-run');
+ const clear=document.getElementById('cs-hash-clear');
+ const result=document.getElementById('cs-hash-result');
+ if(!input||!run||!clear||!result)return;
+ run.addEventListener('click',async()=>{
+  result.replaceChildren();result.className='result show';
+  const file=input.files&&input.files[0];
+  if(!file){result.textContent='Choose a file first.';return;}
+  if(!window.crypto||!crypto.subtle){result.textContent='Secure browser hashing is not available on this device/browser.';return;}
+  if(file.size>50*1024*1024){result.textContent='For mobile performance, choose a file smaller than 50 MB.';return;}
+  run.disabled=true;run.textContent='Calculating…';
+  try{
+   const bytes=await file.arrayBuffer();
+   const digest=await crypto.subtle.digest('SHA-256',bytes);
+   const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+   const label=document.createElement('p');label.textContent='File: '+file.name+' · Size: '+file.size.toLocaleString()+' bytes';result.append(label);
+   const strong=document.createElement('strong');strong.textContent='SHA-256';result.append(strong);
+   const code=document.createElement('p');code.style.wordBreak='break-all';code.textContent=hash;result.append(code);
+   const link=document.createElement('a');link.className='btn primary';link.textContent='Search this fingerprint on VirusTotal';link.href='https://www.virustotal.com/gui/file/'+hash;link.target='_blank';link.rel='noopener noreferrer';result.append(link);
+   const note=document.createElement('p');note.className='hint';note.textContent='Only the hash is included in the lookup link. VirusTotal may show no existing report. This does not scan the file or establish that it is safe.';result.append(note);
+  }catch(e){result.textContent='Could not calculate the file fingerprint. Try another file or browser.';}
+  finally{run.disabled=false;run.textContent='Calculate SHA-256';}
+ });
+ clear.addEventListener('click',()=>{input.value='';result.replaceChildren();result.className='result';});
 })();
 </script>
 
