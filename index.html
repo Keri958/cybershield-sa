@@ -1186,7 +1186,7 @@ if(reportForm){
  let latestReport='';
  if(!field||!button||!clear||!download||!host)return;
  const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
- const row=(title,detail)=>{const d=add(host,'div',undefined,'checkrow');const c=add(d,'div');add(c,'strong',title);add(c,'p',detail,'hint');};
+ const row=(title,detail)=>{const d=add(host,'div',undefined,'checkrow');const c=add(d,'div');add(c,'strong',title);add(c,'p',detail,'hint');const low=String(detail).toLowerCase();d.dataset.status=/(lookup failed|unavailable|no answer|not supplied|not visible|could not read|failed to fetch|timed out|error)/.test(low)?'limited':'observed';return d;};
  const timedFetch=(url,options={},ms=9000)=>Promise.race([
   fetch(url,options),
   new Promise((_,reject)=>setTimeout(()=>reject(new Error('Request timed out after '+Math.round(ms/1000)+' seconds')),ms))
@@ -1234,6 +1234,7 @@ if(reportForm){
     const registration=events.find(e=>e.eventAction==='registration');
     const expiry=events.find(e=>e.eventAction==='expiration');
     row('Domain registration',registration?'Registration date: '+registration.eventDate:'Registration date not supplied in this public RDAP response.');
+    if(registration&&registration.eventDate){const registered=new Date(registration.eventDate);if(!Number.isNaN(registered.getTime())){const years=Math.floor((Date.now()-registered.getTime())/31557600000);const days=Math.floor((Date.now()-registered.getTime())/86400000);row('Approximate domain age',years+' years ('+days.toLocaleString()+' days) since the listed registration date. Domain age alone does not establish trustworthiness.');}}
     if(expiry)row('Domain expiry','Expiry date: '+expiry.eventDate);
     const registrar=response.entities?.find(e=>(e.roles||[]).includes('registrar'));
     if(registrar)row('Registrar','Public RDAP data lists a registrar entity. Check the registrar’s official site for authoritative details.');
@@ -1243,8 +1244,10 @@ if(reportForm){
     const response=await timedFetch(target.https,{method:'GET',mode:'cors',redirect:'follow',cache:'no-store'},7000);
     row('HTTPS homepage','A browser request reached the HTTPS address (HTTP '+response.status+'). This does not assess page content, certificates in depth, malware or security configuration.');
     ['strict-transport-security','content-security-policy','x-content-type-options','referrer-policy'].forEach(h=>row('Response header: '+h,response.headers.get(h)?'Present':'Not visible to this browser request. Cross-origin restrictions may hide headers.'));
-   }catch(e){row('HTTPS homepage','Browser could not read a response: '+e.message+'. Cross-origin restrictions, network issues or site settings may cause this; it does not prove the site is malicious or offline.');}
-   add(host,'div','Limitations: these are public, passive observations only. No malware, phishing-list, file, vulnerability, port or exploit scan was performed. Verify suspicious requests independently and never enter credentials on an untrusted site.','notice');
+   }catch(e){row('HTTPS homepage','Not assessed: the browser could not read a response ('+e.message+'). Many sites block cross-origin browser reads. This is an inspection limitation, not evidence that HTTPS is broken, the site is offline or the site is malicious.');}
+   const rows=Array.from(host.querySelectorAll('.checkrow'));const observed=rows.filter(x=>x.dataset.status==='observed').length;const limited=rows.length-observed;
+   const summary=add(host,'div',undefined,'notice');summary.id='cs-scan-summary';add(summary,'h3','Results summary');add(summary,'p',observed+' observations returned · '+limited+' checks limited or unavailable.');add(summary,'p','“Observation returned” means public data was received, not that the domain is trustworthy. A limited check is not automatically a warning about the website.');
+   add(host,'div','Limitations: these are public, passive observations only. No malware, phishing-list, file, vulnerability, port, exploit or full TLS certificate audit was performed. HTTPS homepage inspection and response headers may be blocked by browser cross-origin rules. Verify suspicious requests independently and never enter credentials on an untrusted site.','notice');
    const completedAt=new Date().toISOString();
    add(host,'p','Completed: '+new Date(completedAt).toLocaleString(),'hint');
    latestReport=[
@@ -1254,6 +1257,9 @@ if(reportForm){
     '',
     'OBSERVATIONS',
     host.innerText,
+    '',
+    'RESULT INTERPRETATION',
+    'Returned observations are not a trust rating. Limited or unavailable checks are not proof of fraud. Domain age is calculated from the registration date supplied by RDAP and does not establish legitimacy.',
     '',
     'METHOD & LIMITATIONS',
     'Public DNS lookups and RDAP registration lookup were attempted. HTTPS homepage reachability and selected response headers were checked only where the browser allowed access.',
