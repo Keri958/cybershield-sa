@@ -357,7 +357,7 @@ body[data-cs-page] main.wrap{min-height:70vh}
   <label for="cs-scan-domain"><strong>Website address or domain</strong></label>
   <input id="cs-scan-domain" class="investigator-input" type="text" placeholder="example.co.za" autocomplete="url" spellcheck="false">
   <p class="hint">Enter a domain you own or are authorised to assess, or a public domain for basic passive checks. Do not enter passwords, private URLs or account links.</p>
-  <div class="actions"><button class="btn primary" id="cs-scan-run" type="button">Run passive safety scan</button><button class="btn secondary" id="cs-scan-clear" type="button">Clear</button></div>
+  <div class="actions"><button class="btn primary" id="cs-scan-run" type="button">Run passive safety scan</button><button class="btn secondary" id="cs-scan-download" type="button" disabled>Download scan report</button><button class="btn secondary" id="cs-scan-clear" type="button">Clear</button></div>
   <div class="result" id="cs-scan-results" aria-live="polite"></div>
  </div>
  <div class="grid" style="margin-top:16px">
@@ -1175,8 +1175,10 @@ if(reportForm){
  const field=document.getElementById('cs-scan-domain');
  const button=document.getElementById('cs-scan-run');
  const clear=document.getElementById('cs-scan-clear');
+ const download=document.getElementById('cs-scan-download');
  const host=document.getElementById('cs-scan-results');
- if(!field||!button||!clear||!host)return;
+ let latestReport='';
+ if(!field||!button||!clear||!download||!host)return;
  const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
  const row=(title,detail)=>{const d=add(host,'div',undefined,'checkrow');const c=add(d,'div');add(c,'strong',title);add(c,'p',detail,'hint');};
  function parseDomain(raw){
@@ -1197,7 +1199,7 @@ if(reportForm){
   return r.json();
  }
  async function scan(){
-  host.replaceChildren();host.className='result show';button.disabled=true;button.textContent='Checking public records…';
+  host.replaceChildren();host.className='result show';latestReport='';download.disabled=true;button.disabled=true;button.textContent='Checking public records…';
   try{
    const target=parseDomain(field.value);
    add(host,'h3','Scan observations');
@@ -1230,10 +1232,35 @@ if(reportForm){
     headers.forEach(h=>{const v=response.headers.get(h);row('Response header: '+h,v?'Present':'Not visible to this browser request. Cross-origin restrictions may hide headers.');});
    }catch(e){row('HTTPS homepage','The browser could not read a response. Cross-origin restrictions, network issues or site settings may cause this; it does not prove the site is malicious or offline.');}
    add(host,'div','Limitations: these are public, passive observations only. No malware, phishing-list, file, vulnerability, port or exploit scan was performed. Verify suspicious requests independently and never enter credentials on an untrusted site.','notice');
-   add(host,'p','Completed: '+new Date().toLocaleString(),'hint');
-  }catch(e){add(host,'h3','Scan could not start');add(host,'p',e.message||'Check the domain and try again.');}
+   const completedAt=new Date().toISOString();
+   add(host,'p','Completed: '+new Date(completedAt).toLocaleString(),'hint');
+   latestReport=[
+    'CYBERSHIELD SA — PASSIVE WEBSITE SAFETY OBSERVATION REPORT',
+    'Domain: '+target.host,
+    'Completed: '+completedAt,
+    '',
+    'OBSERVATIONS',
+    host.innerText,
+    '',
+    'METHOD & LIMITATIONS',
+    'Public DNS lookups and RDAP registration lookup were attempted. HTTPS homepage reachability and selected response headers were checked only where the browser allowed access.',
+    'This is not an antivirus scan, phishing reputation check, full TLS certificate audit, vulnerability assessment, port scan, penetration test or guarantee of safety.',
+    'Browser cross-origin restrictions may hide response headers or prevent homepage inspection. Missing records and failed requests are not proof of fraud.',
+    '',
+    'Public sources: Cloudflare DNS over HTTPS (https://cloudflare-dns.com/dns-query), RDAP (https://rdap.org/).',
+    'Generated locally by CyberShield SA. Not a certification or forensic finding.'
+   ].join('\\n');
+   download.disabled=false;
+  }catch(e){add(host,'h3','Scan could not start');add(host,'p',e.message||'Check the domain and try again.');latestReport='';download.disabled=true;}
   finally{button.disabled=false;button.textContent='Run passive safety scan';}
  }
+ download.addEventListener('click',()=>{
+  if(!latestReport)return;
+  const blob=new Blob([latestReport],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='cybershield-passive-scan-report.txt';
+  document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+ });
  button.addEventListener('click',scan);
  field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scan();}});
  clear.addEventListener('click',()=>{field.value='';host.replaceChildren();host.className='result';});
