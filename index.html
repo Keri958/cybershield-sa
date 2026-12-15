@@ -436,6 +436,8 @@ body[data-cs-page] main.wrap{min-height:70vh}
   </div>
   <div class="progress" aria-label="Business data protection checklist progress"><span id="business-data-progress"></span></div>
   <strong id="business-data-score" aria-live="polite">0 of 10 controls checked</strong>
+  <div class="actions"><button class="btn primary" type="button" id="business-report-generate">Prepare assessment report</button></div>
+  <p class="hint">Creates a report on this device only. You can print it or choose “Save as PDF” from your browser's print options. No company name or confidential details are requested.</p>
   <p class="hint">This checklist does not determine whether your organisation complies with POPIA. Consider qualified legal and information-security advice for your actual processing activities.</p>
  </div>
 
@@ -958,6 +960,37 @@ if(reportForm){
  if(!boxes.length||!progress||!score)return;
  const update=()=>{const done=boxes.filter(x=>x.checked).length;progress.style.width=(done/boxes.length*100)+'%';score.textContent=done+' of '+boxes.length+' controls checked';};
  boxes.forEach(box=>box.addEventListener('change',update));
+})();
+</script>
+<script>
+(()=>{
+ const button=document.getElementById('business-report-generate');
+ const list=document.getElementById('business-data-checklist');
+ if(!button||!list)return;
+ button.addEventListener('click',()=>{
+  const checks=[...list.querySelectorAll('input[type="checkbox"]')];
+  const rows=checks.map(input=>({
+   title:input.parentElement.querySelector('strong')?.textContent?.trim()||'Security control',
+   done:input.checked
+  }));
+  const completed=rows.filter(row=>row.done).length;
+  const reportWindow=window.open('','_blank');
+  if(!reportWindow){alert('Your browser blocked the report window. Allow pop-ups for this site and try again.');return;}
+  const doc=reportWindow.document;
+  doc.open();
+  doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Business Cybersecurity Assessment</title><style>body{font:16px/1.5 Arial,sans-serif;color:#172033;max-width:850px;margin:32px auto;padding:0 20px}h1{font-size:26px}h2{font-size:19px;margin-top:28px}.meta{color:#526174}.score{font-size:22px;font-weight:bold;margin:18px 0;padding:14px;background:#eef4fa;border-radius:8px}li{margin:10px 0}.status{font-weight:bold}.done{color:#176b43}.gap{color:#9a4b0b}.note{border-top:1px solid #ccd5df;margin-top:30px;padding-top:14px;color:#526174;font-size:13px}.print{padding:11px 16px;border:0;border-radius:7px;background:#123b5b;color:white;font-weight:bold;margin:8px 0 22px}@media print{.print{display:none}body{margin:0 auto;padding:0 10px}}</style></head><body><button class="print" onclick="window.print()">Print / Save as PDF</button><h1>Business Cybersecurity Assessment Report</h1><p class="meta">CyberShield SA · Prepared on '+new Date().toLocaleDateString()+'</p><p>This report summarises the answers selected in the local business data-protection checklist. It does not contain a company name or personal information.</p><div class="score">'+completed+' of '+rows.length+' controls marked as in place ('+Math.round(completed/rows.length*100)+'%)</div><h2>Assessment results</h2><ul id="results"></ul><h2>Recommended next steps</h2><ol><li>Prioritise controls marked “Needs attention”.</li><li>Assign an internal owner and target date for each improvement.</li><li>Review progress monthly and repeat this assessment.</li><li>Seek qualified legal or cybersecurity advice where needed.</li></ol><p class="note">Important: This is an educational self-assessment, not a security audit, penetration test, legal opinion or POPIA compliance certification. The score is based only on the boxes selected by the user and does not independently verify any control. Keep this report secure if you share it internally.</p></body></html>');
+  const results=doc.getElementById('results');
+  rows.forEach(row=>{
+   const li=doc.createElement('li');
+   const status=doc.createElement('span');
+   status.className='status '+(row.done?'done':'gap');
+   status.textContent=row.done?'In place — ':'Needs attention — ';
+   li.appendChild(status);
+   li.appendChild(doc.createTextNode(row.title));
+   results.appendChild(li);
+  });
+  doc.close();
+ });
 })();
 </script>
 <script data-cs-page-router>
